@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-16",
+  "source": "由 publish.py 写入，供归档页展示；旧表不必改 Excel，可只维护此 sidecar。",
+  "reasons": [
+    {
+      "asin": "B0GQ9TDZGW",
+      "name": "超细纤维咖啡吧台抹布（6条，30×30cm）",
+      "reason": "选品思路：关键词低竞争（咖啡器具清洁细分）。「barista tuch」月搜 8,767 仅 208 个商品；主链接 €12.99、月销 213、评论 21、评分 4.6，卡航利润 €2.16、利润率 16.6%（进入）。"
+    },
+    {
+      "asin": "B0H7MKGVJG",
+      "name": "100 Stück Streudeko Weihnachten Aus Holz（100件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（schleich rentier 196、wichtelbox 234）。主链接月销 156、评论 1、€12.99，卡航利润 €2.62、利润率 20.2%（进入）。"
+    },
+    {
+      "asin": "B0FHHH7LT4",
+      "name": "酒红色丝绒缎带 2.5cm×22m",
+      "reason": "选品思路：关键词导向（礼品包装/装饰缎带）。两色号/英文词商品数 296 / 244。主链接月销 190、评论 23、€12.99，卡航约 12% 观望，卡航利润 €1.58、利润率 12.1%（观望）。"
+    },
+    {
+      "asin": "B0GGMTMBSF",
+      "name": "真花压花/干花包（滴胶手工用）",
+      "reason": "选品思路：同款多卖家验证 / 市场缺口。今日导出中同形态多条链接均达标（月销 270–473、评论≤200、售价≤€13），两核心词商品数 274 / 256。主链接月销 454、€12.99，卡航约 20% 进入，卡航利润 €2.60、利润率 20.0%（进入）。"
+    },
+    {
+      "asin": "B0H2H7CDY7",
+      "name": "装饰人造苔藓垫 Kunstmoos / Moosmatte",
+      "reason": "选品思路：关键词挖掘（手工装饰材料）。三个核心词商品数全部 ≤300（284 / 259 / 137），主链接月销 431、评论 75、€11.99，卡航约 17% 进入，卡航利润 €2.06、利润率 17.2%（进入）。与冰岛苔（Islandmoos，保鲜苔）不是同一品，勿用该词投放以免投错人；苔藓色差、掉渣、胶底脱落是常见痛点；注意仿真植物类外观。"
+    },
+    {
+      "asin": "B0GVNGP62G",
+      "name": "白色高光凝胶笔套装（0.5/0.8/1.0mm）",
+      "reason": "选品思路：关键词导向（文具书写/手账），两核心词商品数 207 / 288，偏文具，补办公/文具覆盖。主链接月销 187、€12.99，卡航约 17.5% 进入，卡航利润 €2.28、利润率 17.5%（进入）。评论仅 15 条。"
+    },
+    {
+      "asin": "B0HG9D4CWF",
+      "name": "3D 膨胀笔（12色，加热起泡）",
+      "reason": "选品思路：差评改进型（竞品评分低）。「plusterstifte」月搜 7,628 仅 139 个商品；主链接新品（2026-09）月销 271，卡航利润 €2.23、利润率 17.2%（进入）。"
+    },
+    {
+      "asin": "B0BCKTTC3T",
+      "name": "Storm's Gartenzaubereien Rost Flammen（4件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（moosbild 206、islandmoos 175）。主链接月销 170、评论 68、€12.95，卡航利润 €2.57、利润率 19.8%（进入）。"
+    },
+    {
+      "asin": "B09XXCJQ66",
+      "name": "Reithandschuhe Kinder Grip Reiten Handsc",
+      "reason": "选品思路：K184 自行车文化 / 户外叶子类目。三词中≥2词商品数≤300（leuchtarmband kinder 279、bastelkoffer kinder ab 8 jahre 238）。主链接月销 342、评论 120、€12.99，卡航利润 €2.52、利润率 19.4%（进入）。"
+    },
+    {
+      "asin": "B0H69SKYQ2",
+      "name": "Personalisierte Initialen Jutebeutel für",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 厨房叶子类目。三词中≥2词商品数≤300（spongebob geburtstag deko 213、brot und salz geschenk zum einzug 282）。主链接月销 184、评论 55、€12.99，卡航利润 €2.16、利润率 16.7%（进入）。"
+    },
+    {
+      "asin": "B0GVRV1ZZ2",
+      "name": "金黑流苏金属帘（4条）派对背景",
+      "reason": "选品思路：派对主题场景（成人生日/赌场主题）。三词全部≤300，「lametta vorhang schwarz」月搜 9,448 仅 193 个商品；主链接 €10.99 月销 303、评论 41，卡航利润 €1.42、利润率 12.9%（观望）。"
+    },
+    {
+      "asin": "B0D8J4JX6D",
+      "name": "蜡烛彩绘蜡笔套装（12支/10ml）",
+      "reason": "选品思路：关键词低竞争（三词均≤300）。三个关键词商品数全部 ≤300（116 / 198 / 193），主词月搜 9,175。主链接月销 361、评论 50、€10.99，卡航约 13% 观望，卡航利润 €1.46、利润率 13.3%（观望）。"
+    },
+    {
+      "asin": "B0DX71VW5K",
+      "name": "窗帘轨道方形卡扣（100个，10×10mm）",
+      "reason": "选品思路：关键词低竞争 / 窗帘轨道耗材配件。三词中两词商品数仅 136 / 248，主词月搜 4,266，配件型耗材复购场景清晰。主链接月销 394、评论 115、€10.99，包装极轻，卡航利润 €2.08、利润率 18.9%（进入）。"
+    },
+    {
+      "asin": "B0BP7CQ3NR",
+      "name": "6 Stück Samtbeutel Schmuckbeutel（6件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（spongebob geburtstag deko 213、brot und salz geschenk zum einzug 282）。主链接月销 164、评论 194、€11.99，卡航利润 €2.24、利润率 18.7%（进入）。"
+    },
+    {
+      "asin": "B0FKMVNPPZ",
+      "name": "Adventskalender Füllung（4件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 户外叶子类目。三词中≥2词商品数≤300（diamond painting kalender 2027 115、licht für roller kinder 280）。主链接月销 263、评论 14、€10.99，卡航利润 €1.62、利润率 14.8%（观望）。"
+    },
+    {
+      "asin": "B0HB4G6954",
+      "name": "Lichterkettenhaken Selbstklebend 50 Stüc（50件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 户外叶子类目。三词中≥2词商品数≤300（tesa powerstrips 290、magnethaken weiß 174）。主链接月销 197、评论 3、€10.99，卡航利润 €1.57、利润率 14.3%（观望）。"
+    },
+    {
+      "asin": "B0G2SV672P",
+      "name": "Nuyoah Winterschutz Pflanzen Außen Pflan（2件）",
+      "reason": "选品思路：K188 Brotzeit 面包文化 / 户外叶子类目。三词中≥2词商品数≤300（ohuhu 227、frostwächter gewächshaus 203）。主链接月销 367、评论 3、€10.99，卡航利润 €1.46、利润率 13.3%（观望）。"
+    },
+    {
+      "asin": "B0GHR8MTJV",
+      "name": "4 Stück Wandregal Ohne Bohren 10 x 10 cm（4件）",
+      "reason": "选品思路：K186 免打孔租房改造 / 家居叶子类目。三词中≥2词商品数≤300（pflanzenclips wand 166、kgrote 60 stück outdoor klebehaken, selbstklebende 119）。主链接月销 318、评论 68、€10.99，卡航利润 €1.68、利润率 15.3%（进入）。"
+    },
+    {
+      "asin": "B0DNY19QZD",
+      "name": "12 Stück Schleifen Weihnachtsbaum Deko（12件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（smiley anhänger 228、led anhänger schulranzen 272）。主链接月销 341、评论 32、€10.99，卡航利润 €1.42、利润率 12.9%（观望）。"
+    },
+    {
+      "asin": "B0H5LGRK4B",
+      "name": "浴室数字钟（温湿度显示）",
+      "reason": "选品思路：关键词低竞争（浴室小电器配件）。三词全部≤300，主词月搜 7,786；主链接月销 1,865、评论 106、€10.95，卡航利润 €1.13、利润率 10.3%（观望）。主链接是品牌 ADE 经销款；带电池需做电池法/WEEE 登记与 CE；第三词「mit saugnapf」需产品带吸盘才可用。"
+    }
+  ]
+}

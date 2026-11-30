@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-13",
+  "source": "由 publish.py 写入，供归档页展示；旧表不必改 Excel，可只维护此 sidecar。",
+  "reasons": [
+    {
+      "asin": "B0G5FL9C8F",
+      "name": "GLOBLELAND Vintage Polaroid Metall Stanz",
+      "reason": "选品思路：K193 文件归档 Ordnung / 办公叶子类目。三词中≥2词商品数≤300（fotoalbum zum einstecken 282、baby fotoalbum stoff 159）。主链接月销 553、评论 13、€10.89，卡航利润 €1.70、利润率 15.6%（进入）。"
+    },
+    {
+      "asin": "B0DZCT6WK2",
+      "name": "面包发酵盖膜（2片）",
+      "reason": "选品思路：厨房细分（酸面包/发酵篮配件）。「gärfolie」月搜 2,308、商品数 154；主链接月销 1,257、评论 122，卡航利润 €1.64、利润率 14.9%（观望）。厨具属限制类目，低价 FBA 上限按 €11 计（当前 €10.99 刚好在线内）；第三词 krustenzauber 是主链接品牌词不可投放，第二词搜索量仅 1；需食品接触材料合规（LFGB）。"
+    },
+    {
+      "asin": "B0H32GS8YC",
+      "name": "屋檐/檐沟灯串挂钩（60个 S钩）",
+      "reason": "选品思路：季节节点（圣诞灯饰安装）+ 关键词挖掘。主词与长尾词商品数仅 132 / 199，主链接近30天月销 2,865、评论仅 39，需求已被验证且评论门槛低，卡航利润 €1.44、利润率 13.1%（观望）。圣诞季属性强，卡航时效需赶在12月前到仓；挂钩材质/承重与檐沟尺寸兼容是差评高发点；季节过后需求回落。"
+    },
+    {
+      "asin": "B0DG138K2P",
+      "name": "淋浴地漏防发滤网（2只，适配 Viega）",
+      "reason": "选品思路：配件替换型（地漏型号细分）。「tauchrohr dusche」175、「viega haarsieb」187 两词低竞争；主链接 €11.99、月销 153、评论 127，卡航利润 €2.31、利润率 19.2%（进入）。依赖 Viega 型号兼容，标题只能写「passend für」且不得用 Viega 商标做品牌；月销 153 刚过门槛。"
+    },
+    {
+      "asin": "B0DNFF26H6",
+      "name": "热钻烫钻笔+水钻套装 Hotfix",
+      "reason": "选品思路：工具+耗材组合 / 手工痛点，两核心工具词商品数仅 139 / 131，售价 €12.99，卡航约 13% 观望，硬性指标卡得较紧，建议优先核对近期销量是否稳定。卡航利润 €1.74、利润率 13.4%（观望）。"
+    },
+    {
+      "asin": "B0FY6NBVBF",
+      "name": "2 Stk LED Blinklicht Schulranzen（2件）",
+      "reason": "选品思路：H130 Einschulung / 户外叶子类目。三词中≥2词商品数≤300（hundelicht 185、licht für roller kinder 280）。主链接月销 313、评论 5、€12.99，卡航利润 €2.65、利润率 20.4%（进入）。"
+    },
+    {
+      "asin": "B0FR7BGY38",
+      "name": "A4彩色硫酸纸/描图纸（30张15色）",
+      "reason": "选品思路：关键词导向（办公文具相邻）。两长尾词商品数 228 / 300（卡在门槛上）。主链接月销 285、评论 24、€11.99，卡航约 14% 观望，卡航利润 €1.71、利润率 14.3%（观望）。"
+    },
+    {
+      "asin": "B0H26CLHT9",
+      "name": "Geburtstagskerzen mit farbigen Flammen（24件）",
+      "reason": "选品思路：K189 Kaffee & Kuchen / 厨房叶子类目。三词中≥2词商品数≤300（spongebob geburtstag deko 213、huntrix geburtstags deko 156）。主链接月销 376、评论 38、€10.99，卡航利润 €1.62、利润率 14.7%（观望）。"
+    },
+    {
+      "asin": "B0CGWWJVD3",
+      "name": "圣诞精灵门配件套装（46件，含灯串）",
+      "reason": "选品思路：季节节点（丹麦式圣诞精灵门）。「feentür」174、「wichtel lichterkette」279 两词低竞争；主链接 €12.99 月销 338，卡航利润 €1.57、利润率 12.1%（观望）。评论 197 接近 200 上限；强季节性（11–12 月），节后需清库存；含灯串需确认电池类型及 WEEE/电池法登记。"
+    },
+    {
+      "asin": "B0H3HC6VCT",
+      "name": "闪光马克笔 12支/24色（双头）",
+      "reason": "选品思路：关键词导向（彩绘文具）。两德语核心词商品数 257 / 214。主链接月销 771、评论 135、€11.99，卡航约 15% 观望偏进入边缘，卡航利润 €1.76、利润率 14.6%（观望）。"
+    },
+    {
+      "asin": "B0CTQL32W6",
+      "name": "MJDCB 225 stück Natürlichen Kleinen Stei（225件）",
+      "reason": "选品思路：K195 养狗规范 / 家居叶子类目。三词中≥2词商品数≤300（goki puppenhaus zubehör 162、maileg maus zubehör 95）。主链接月销 166、评论 32、€11.99，卡航利润 €2.37、利润率 19.8%（进入）。"
+    },
+    {
+      "asin": "B0HBN78SNX",
+      "name": "4 Stück LED Blinklicht für Schulranzen（4件）",
+      "reason": "选品思路：H130 Einschulung / 户外叶子类目。三词中≥2词商品数≤300（hundelicht 185、licht für roller kinder 280）。主链接月销 597、评论 11、€12.99，卡航利润 €2.36、利润率 18.2%（进入）。"
+    },
+    {
+      "asin": "B0GSJHCWFW",
+      "name": "拖拉机主题 4 岁生日装饰套装",
+      "reason": "选品思路：人群场景（男孩主题生日）。三词全部≤300；主链接 €10.99、月销 341、评论 30，卡航利润 €1.42、利润率 12.9%（观望）。"
+    },
+    {
+      "asin": "B0FPCGP6XW",
+      "name": "圣诞精灵/烛台硅胶模具（6个）",
+      "reason": "选品思路：手工 DIY 季节品（石膏/蜡烛浇铸）。「silikonform wichtel」4,460 / 280、「gießform wichtel」2,305 / 228；主链接月销 512、评论 1，卡航利润 €1.70、利润率 13.1%（观望）。季节性强；模具造型需自开或选公模避免外观侵权；落入大信封档，卡航 13.1% 观望。"
+    },
+    {
+      "asin": "B0FFTB9Y2S",
+      "name": "Halloween Deko Outdoor Absperrband",
+      "reason": "选品思路：K188 Brotzeit 面包文化 / 户外叶子类目。三词中≥2词商品数≤300（harley davidson aufkleber 192、instagram aufkleber auto 134）。主链接月销 709、评论 37、€11.99，卡航利润 €1.80、利润率 15.0%（进入）。"
+    },
+    {
+      "asin": "B0DL63W89S",
+      "name": "50 Stück 30MM Transparente Deckenhaken S（50件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（tesa powerstrips 290、magnethaken weiß 174）。主链接月销 999、评论 177、€12.98，卡航利润 €2.25、利润率 17.3%（进入）。"
+    },
+    {
+      "asin": "B0H4LD528F",
+      "name": "Kissenbezug 40x40 2er Set Leinen（2件）",
+      "reason": "选品思路：K181 阳台 Balkon / 家居叶子类目。三词中≥2词商品数≤300（blumen verschicken 138、gestrickte blumen 256）。主链接月销 793、评论 95、€12.79，卡航利润 €2.12、利润率 16.6%（进入）。"
+    },
+    {
+      "asin": "B0HF877S35",
+      "name": "Fensterhaken zum Einhängen（12件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（tesa powerstrips 290、magnethaken mit klebepads 173）。主链接月销 293、评论 3、€10.99，卡航利润 €1.70、利润率 15.5%（进入）。"
+    },
+    {
+      "asin": "B0H7B5J9DW",
+      "name": "22件套圣诞精灵配件（木制圣诞市场/精灵屋）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（schleich rentier 196、wichtelbox 234）。主链接月销 597、评论 7、€10.99，卡航利润 €1.53、利润率 13.9%（观望）。"
+    },
+    {
+      "asin": "B0H1J3ZKDN",
+      "name": "50x Mini Klebehaken für Lichterketten",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（magnet haken mit klebepads 234、magische haken 242）。主链接月销 214、评论 77、€12.99，卡航利润 €1.64、利润率 12.6%（观望）。"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-15",
+  "source": "由 publish.py 写入，供归档页展示；旧表不必改 Excel，可只维护此 sidecar。",
+  "reasons": [
+    {
+      "asin": "B0HJ4Q4P9Z",
+      "name": "Jäger Geschenke",
+      "reason": "选品思路：K188 Brotzeit 面包文化 / 厨房叶子类目。三词中≥2词商品数≤300（brot und salz geschenk zum einzug 282、weihnachtskorb 299）。主链接月销 1079、评论 46、€10.99，卡航利润 €1.68、利润率 15.3%（进入）。"
+    },
+    {
+      "asin": "B0DBQL2HSZ",
+      "name": "Magnetische Reflektoren (4er Set)（4件）",
+      "reason": "选品思路：H130 Einschulung / 宠物叶子类目。三词中≥2词商品数≤300（emsa clip & close 273、hundelicht 185）。主链接月销 332、评论 114、€12.99，卡航利润 €2.69、利润率 20.7%（进入）。"
+    },
+    {
+      "asin": "B0BP7BGTFH",
+      "name": "丝绒抽绳首饰袋（6个）",
+      "reason": "选品思路：礼品包装耗材 + 关键词。「samtbeutel」月搜 2,840、商品数 270；主链接 €12.99、月销 164、评论 194，卡航利润 €2.65、利润率 20.4%（进入）。"
+    },
+    {
+      "asin": "B0H81ZBG5H",
+      "name": "圣诞布艺礼品篮（2个，可折叠）",
+      "reason": "选品思路：季节节点（圣诞礼篮/餐桌装饰）。「weihnachtskorb」299、「weihnachtskiste」219 两词低竞争；主链接 €12.99、月销 185、评论 3，卡航利润 €1.65、利润率 12.7%（观望）。主链接类目路径在厨房下，按限制类目计（售价 > €11 走标准 FBA）；强季节；月销仅 185。"
+    },
+    {
+      "asin": "B0FLQ6DKJ8",
+      "name": "正能量小乌龟钥匙扣/摆件（考试好运礼物）",
+      "reason": "选品思路：人群场景（考试/鼓励礼物）。三词全部≤300；主链接 €12.99、月销 685、评论 75、评分 4.6，礼品需求稳定，卡航利润 €1.46、利润率 11.2%（观望）。「geh deinen weg schildkröte」是他人产品名式搜索词，投放需避开商标；包装体积偏大落入特大信封，卡航 11.2% 观望。"
+    },
+    {
+      "asin": "B0FVVXPJBR",
+      "name": "饮用水净化片（户外/应急）",
+      "reason": "选品思路：应急储备场景（Blackout/户外露营）。三词全部≤300（107/218/274），主链接 €11.98 月销 1,662、评论仅 65，需求强、评论少，卡航利润 €2.36、利润率 19.7%（进入）。"
+    },
+    {
+      "asin": "B0HBP8KFZS",
+      "name": "jijAcraft Doppelseitiges Samtband Weinro",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 办公叶子类目。三词中≥2词商品数≤300（trauerschleife 191、samtband schwarz 166）。主链接月销 213、评论 5、€11.99，卡航利润 €1.82、利润率 15.2%（进入）。"
+    },
+    {
+      "asin": "B0HDT41GLG",
+      "name": "NAIMOER Weihnachten Diamond Painting Anh",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 宠物叶子类目。三词中≥2词商品数≤300（diamond painting kalender 2027 115、diamond painting lesezeichen 180）。主链接月销 169、评论 13、€12.99，卡航利润 €2.25、利润率 17.3%（进入）。"
+    },
+    {
+      "asin": "B0GTQSPN8W",
+      "name": "生日环/螺旋小蜡烛铜座（配件）",
+      "reason": "选品思路：关键词低竞争（Waldorf 生日环配件）。两词商品数 184 / 230，配件轻小。主链接月销 432、€11.90，卡航约 17% 进入，但评论极少，需求稳定性需再观察，卡航利润 €1.97、利润率 16.6%（进入）。"
+    },
+    {
+      "asin": "B0CLGFXF7N",
+      "name": "A4 热转印纸（喷墨/激光，浅色+深色各5张）",
+      "reason": "选品思路：关键词低竞争（打印耗材+DIY T 恤）。「bügelfolie zum bedrucken」月搜 4,569、商品数 225；主链接月销 515、评论 134，卡航利润 €1.34、利润率 12.5%（观望）。"
+    },
+    {
+      "asin": "B0HJ7MFF8R",
+      "name": "圣诞树转印贴（Rub-on）",
+      "reason": "选品思路：季节节点 + 新品快速起量（10 月上架）。「rub on sticker winter」月搜 4,578、商品数 293；主链接 2026-10 上架即月销 382、评论 4，卡航利润 €1.93、利润率 17.1%（进入）。强季节（12 月后需求断崖）；图案设计需原创避免侵权；评分 3.9 需看差评。"
+    },
+    {
+      "asin": "B0HBWXGN75",
+      "name": "Folienballon XXL Smiley Tschüss Kinderga",
+      "reason": "选品思路：H130 Einschulung / 家居叶子类目。三词中≥2词商品数≤300（leuchtarmband kinder 279、bastelkoffer kinder ab 8 jahre 238）。主链接月销 202、评论 18、€11.99，卡航利润 €2.29、利润率 19.1%（进入）。"
+    },
+    {
+      "asin": "B0GX13MZ5X",
+      "name": "Geschenk Schwester Geburtstag Set",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 厨房叶子类目。三词中≥2词商品数≤300（jellycat original 142、geh deinen weg schildkröte 114）。主链接月销 372、评论 17、€11.99，卡航利润 €1.87、利润率 15.6%（进入）。"
+    },
+    {
+      "asin": "B0FG2BLGG4",
+      "name": "UKoosien Weihnachten Linzer Ausstecher S（9件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 厨房叶子类目。三词中≥2词商品数≤300（leuchtarmband kinder 279、bastelkoffer kinder ab 8 jahre 238）。主链接月销 214、评论 181、€11.99，卡航利润 €1.87、利润率 15.6%（进入）。"
+    },
+    {
+      "asin": "B0HF4DT7B3",
+      "name": "Luftballons Weihnachten Set 10 Stück（10件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（spongebob geburtstag deko 213、einhorn luftballon 268）。主链接月销 180、评论 3、€12.99，卡航利润 €2.28、利润率 17.5%（进入）。"
+    },
+    {
+      "asin": "B0H7543HG4",
+      "name": "13 Pcs Wichtel Zubehör Set（13件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（schleich rentier 196、wichtelbox 234）。主链接月销 519、评论 3、€11.99，卡航利润 €2.05、利润率 17.1%（进入）。"
+    },
+    {
+      "asin": "B0H2LHJ4LN",
+      "name": "Hook Fensterbild Weihnachten Selbstklebe",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（glitzerfolie selbstklebend 299、strassband selbstklebend 292）。主链接月销 446、评论 2、€12.48，卡航利润 €2.00、利润率 16.0%（进入）。"
+    },
+    {
+      "asin": "B0H712ZW8L",
+      "name": "Weihnachtsdeko Türrahmen Wichtel Metall",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（tesa powerstrips 290、magnethaken mit klebepads 173）。主链接月销 780、评论 13、€10.99，卡航利润 €1.70、利润率 15.5%（进入）。"
+    },
+    {
+      "asin": "B0GVRTPT5W",
+      "name": "4 Stück Lametta Vorhang Regenbogen（4件）",
+      "reason": "选品思路：H124 圣诞季礼品与装饰 / 家居叶子类目。三词中≥2词商品数≤300（lametta vorhang schwarz 193、stitch geburtstagsdeko 273）。主链接月销 303、评论 41、€10.99，卡航利润 €1.42、利润率 12.9%（观望）。"
+    },
+    {
+      "asin": "B0F633GPJF",
+      "name": "Uiopa 3 Rollen Samtband Weinrot Geschenk",
+      "reason": "选品思路：K181 阳台 Balkon / 家居叶子类目。三词中≥2词商品数≤300（brot und salz geschenk zum einzug 282、trauerschleife 191）。主链接月销 392、评论 26、€11.99，卡航利润 €1.38、利润率 11.5%（观望）。"
+    }
+  ]
+}
