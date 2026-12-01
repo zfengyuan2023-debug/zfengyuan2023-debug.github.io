@@ -37,9 +37,28 @@ main{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:
 .empty{grid-column:1/-1;text-align:center;padding:40px;color:#666}
 #more{display:none;margin:0 auto 24px;padding:8px 28px}
 .tip{cursor:help;border-bottom:1px dashed #888}
+#lock{display:none;position:fixed;inset:0;z-index:100;background:#131921;color:#fff;align-items:center;justify-content:center;padding:24px}
+body:not(.unlocked) #lock{display:flex}
+body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) #more{display:none}
+#lock .box{width:100%;max-width:360px;background:#232f3e;border-radius:10px;padding:28px 24px 24px;box-shadow:0 8px 28px #0006}
+#lock h2{margin:0 0 8px;font-size:18px;font-weight:650}
+#lock p.lead{margin:0 0 18px;color:#bbb;font-size:13px;line-height:1.5}
+#lock input{width:100%;padding:10px 12px;border-radius:6px;border:1px solid #485769;background:#fff;color:#111;font-size:16px}
+#lock button{margin-top:12px;width:100%;padding:10px 12px;border:0;border-radius:6px;background:#febd69;color:#111;font-size:15px;font-weight:700;cursor:pointer}
+#lock button:disabled{opacity:.7;cursor:wait}
+#lock-err{min-height:1.4em;margin:10px 0 0;color:#ffb4b4;font-size:13px}
 </style>
 </head>
 <body>
+<div id="lock">
+  <form class="box" id="lock-form" autocomplete="off">
+    <h2>亚马逊德国站新品雷达</h2>
+    <p class="lead">此站点已加密，输入访问密码后才能查看商品数据。</p>
+    <input id="pw" type="password" name="password" autocomplete="current-password" placeholder="请输入密码" autofocus>
+    <button type="submit" id="lock-go">进入</button>
+    <p id="lock-err"></p>
+  </form>
+</div>
 <header>
 <h1>亚马逊德国站新品雷达<small id="upd"></small></h1>
 <div class="bar">
@@ -91,20 +110,28 @@ main{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:
 <main id="grid"></main>
 <button id="more" class="btn" style="color:#111;border-color:#999;display:block">加载更多</button>
 <script>
-const CHUNKS=["d-0.json","d-1.json","d-2.json","d-3.json","d-4.json","d-5.json","d-6.json","d-7.json","d-8.json","d-9.json","d-10.json","d-11.json","d-12.json","d-13.json","d-14.json","d-15.json"];
-const META={"updated":"2026-11-30 06:25 PST","total":195024,"today":"2026-11-30","depts":[{"slug":"automotive","de":"Auto & Motorrad","zh":"汽车与摩托车","n":35257},{"slug":"kitchen","de":"Küche, Haushalt & Wohnen","zh":"厨房、家居与生活","n":28780},{"slug":"sports","de":"Sport & Freizeit","zh":"运动与户外休闲","n":27828},{"slug":"garden","de":"Garten","zh":"园艺","n":19313},{"slug":"fashion","de":"Fashion","zh":"时尚服饰","n":13985},{"slug":"toys","de":"Spielzeug","zh":"玩具","n":9687},{"slug":"ce-de","de":"Elektronik & Foto","zh":"电子产品与摄影","n":9183},{"slug":"diy","de":"Baumarkt","zh":"建材五金","n":7236},{"slug":"drugstore","de":"Drogerie & Körperpflege","zh":"日化与个人护理","n":6760},{"slug":"computers","de":"Computer & Zubehör","zh":"电脑及配件","n":6657},{"slug":"pet-supplies","de":"Haustier","zh":"宠物用品","n":5722},{"slug":"beauty","de":"Kosmetik","zh":"美妆","n":5668},{"slug":"officeproduct","de":"Bürobedarf & Schreibwaren","zh":"办公用品与文具","n":5271},{"slug":"photo","de":"Kamera & Foto","zh":"相机与摄影","n":3922},{"slug":"appliances","de":"Elektro-Großgeräte","zh":"大家电","n":2440},{"slug":"lighting","de":"Beleuchtung","zh":"照明","n":2045},{"slug":"baby","de":"Baby","zh":"母婴","n":1768},{"slug":"musical-instruments","de":"Musikinstrumente & DJ-Equipment","zh":"乐器与 DJ 设备","n":1270},{"slug":"videogames","de":"Games","zh":"电子游戏","n":1223},{"slug":"amazon-renewed","de":"Amazon Renewed","zh":"亚马逊官方翻新","n":142},{"slug":"handmade","de":"Handmade-Produkte","zh":"手工制品","n":140},{"slug":"mobile-apps","de":"Apps & Spiele","zh":"应用与游戏","n":134},{"slug":"instant-video","de":"Prime Video","zh":"Prime Video 视频","n":120},{"slug":"music","de":"Musik-CDs & Vinyl","zh":"音乐 CD 与黑胶","n":109},{"slug":"digital-text","de":"Kindle-Shop","zh":"Kindle 商店","n":108},{"slug":"dvd-de","de":"DVD & Blu-ray","zh":"DVD 与蓝光","n":106},{"slug":"amazon-devices","de":"Amazon-Geräte & Zubehör","zh":"亚马逊设备及配件","n":90},{"slug":"grocery","de":"Lebensmittel & Getränke","zh":"食品与饮料","n":47},{"slug":"books","de":"Bücher","zh":"图书","n":13}],"holidays":[{"slug":"xmas","zh":"圣诞节","n":11467},{"slug":"halloween","zh":"万圣节","n":2981},{"slug":"carnival","zh":"狂欢节","n":1343},{"slug":"nye","zh":"跨年","n":388},{"slug":"valentine","zh":"情人节","n":226},{"slug":"oktoberfest","zh":"啤酒节","n":215},{"slug":"easter","zh":"复活节","n":102},{"slug":"mother","zh":"母亲节","n":92},{"slug":"father","zh":"父亲节","n":86}],"note":"月销量：有购买标用该数字；否则用评论数÷上架或首评月数÷约5.5%留评率估算（首评明显早于上架或评论增长过快的视为父体/旧评论，不用）；再没有则按大类BSR估算。FBA费用：亚马逊《价目表 欧洲费用》(2026-11-02) Nur-DE 档，当前为高峰期费率（2026-10-15 至 2027-01-14）×2%燃油附加费（不含增值税）。头程：13元/kg 发货重，汇率 1 EUR=7.4689 CNY（欧洲央行 2026-11-10）。毛利率估算=(含税价/1.19 − 含税价×15%推荐费 − FBA − 头程)/(含税价/1.19)，不含采购成本。节日按标题和类目关键词识别（可多标），不是亚马逊官方节日分类。"};
+const CRYPTO={"v":1,"kdf":"PBKDF2","hash":"SHA-256","iter":210000,"salt":"5JGxHNbt/g1DYteFyT/3PA==","meta":"meta.json"};
+const SS_KEY='de-new-k', SS_SALT='de-new-salt';
+let META={}, CHUNKS=[], HOL_ZH={};
 const FLAG={DE:'🇩🇪',CN:'🇨🇳',GB:'🇬🇧',US:'🇺🇸',HK:'🇭🇰',NL:'🇳🇱',FR:'🇫🇷',IT:'🇮🇹',ES:'🇪🇸',PL:'🇵🇱',CZ:'🇨🇿',AT:'🇦🇹',CH:'🇨🇭',IE:'🇮🇪',BE:'🇧🇪',JP:'🇯🇵',IN:'🇮🇳',VN:'🇻🇳',TR:'🇹🇷',CA:'🇨🇦',AU:'🇦🇺'};
 const PAGE=90;
 let RAW=[], LIST=[], SHOWN=0, loaded=false;
 const st={band:'',ful:'FBA',holiday:''};
 
-document.getElementById('upd').textContent='数据更新：'+(META.updated||'')+' · 共 '+(META.total||0)+' 个新品';
-(META.depts||[]).forEach(d=>{const o=document.createElement('option');o.value=d.slug;o.textContent=d.zh+' / '+d.de+'（'+d.n+'）';document.getElementById('dept').appendChild(o)});
-const HOL_ZH={}; (META.holidays||[]).forEach(h=>{HOL_ZH[h.slug]=h.zh;
-  const b=document.createElement('button'); b.className='btn'; b.dataset.v=h.slug;
-  b.textContent=h.zh+'（'+h.n+'）';
-  document.querySelector('.g[data-k="holiday"]').appendChild(b);
-});
+function applyMeta(){
+  document.getElementById('upd').textContent='数据更新：'+(META.updated||'')+' · 共 '+(META.total||0)+' 个新品';
+  const sel=document.getElementById('dept');
+  sel.querySelectorAll('option:not([value=""])').forEach(o=>o.remove());
+  (META.depts||[]).forEach(d=>{const o=document.createElement('option');o.value=d.slug;o.textContent=d.zh+' / '+d.de+'（'+d.n+'）';sel.appendChild(o)});
+  const holG=document.querySelector('.g[data-k="holiday"]');
+  holG.querySelectorAll('button.btn').forEach(b=>{ if(b.dataset.v) b.remove(); });
+  HOL_ZH={};
+  (META.holidays||[]).forEach(h=>{HOL_ZH[h.slug]=h.zh;
+    const b=document.createElement('button'); b.className='btn'; b.dataset.v=h.slug;
+    b.textContent=h.zh+'（'+h.n+'）';
+    holG.appendChild(b);
+  });
+}
 
 document.querySelectorAll('.g[data-k]').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
@@ -208,11 +235,102 @@ window.addEventListener('scroll',()=>{
   if(SHOWN<LIST.length && innerHeight+scrollY>document.body.offsetHeight-800) more();
 });
 
-(async()=>{
+function b64toBytes(s){
+  const bin=atob(s);
+  const u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  return u;
+}
+function bytesToB64(buf){
+  const u=new Uint8Array(buf);
+  let s='';
+  for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]);
+  return btoa(s);
+}
+async function deriveKey(password){
+  const enc=new TextEncoder();
+  const salt=b64toBytes(CRYPTO.salt);
+  const km=await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt, iterations:CRYPTO.iter, hash:CRYPTO.hash||'SHA-256'},
+    km, {name:'AES-GCM', length:256}, true, ['decrypt']
+  );
+}
+async function decryptJson(key, envelope){
+  if(!envelope || !envelope.iv || !envelope.ct) throw new Error('数据不是密文');
+  const iv=b64toBytes(envelope.iv);
+  const ct=b64toBytes(envelope.ct);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct);
+  let bytes=pt;
+  if(envelope.comp==='gzip'){
+    bytes=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function unlockWithKey(key){
+  const env=await fetch(CRYPTO.meta+(CRYPTO.meta.includes('?')?'&':'?')+'v='+encodeURIComponent(CRYPTO.salt||'')).then(r=>{
+    if(!r.ok) throw new Error('无法读取数据');
+    return r.json();
+  });
+  const meta=await decryptJson(key, env);
+  META=meta;
+  CHUNKS=meta.chunks||[];
+  applyMeta();
   document.getElementById('grid').innerHTML='<div class="empty">数据加载中…</div>';
-  const parts=await Promise.all(CHUNKS.map(n=>fetch(n+(n.includes('?')?'&':'?')+'v='+encodeURIComponent(META.updated||'')).then(r=>r.json())));
+  const parts=await Promise.all(CHUNKS.map(async n=>{
+    const e=await fetch(n+(n.includes('?')?'&':'?')+'v='+encodeURIComponent(META.updated||CRYPTO.salt||'')).then(r=>{
+      if(!r.ok) throw new Error('无法读取数据分片');
+      return r.json();
+    });
+    return decryptJson(key, e);
+  }));
   RAW=[]; parts.forEach(p=>(p.items||[]).forEach(r=>RAW.push(unpack(r))));
-  loaded=true; render();
-})().catch(e=>{document.getElementById('grid').innerHTML='<div class="empty">数据加载失败：'+esc(e.message)+'</div>'});
+  loaded=true;
+  document.body.classList.add('unlocked');
+  render();
+}
+async function trySession(){
+  try{
+    if(sessionStorage.getItem(SS_SALT)!==CRYPTO.salt) return false;
+    const raw=sessionStorage.getItem(SS_KEY);
+    if(!raw) return false;
+    const key=await crypto.subtle.importKey('raw', b64toBytes(raw), 'AES-GCM', true, ['decrypt']);
+    await unlockWithKey(key);
+    return true;
+  }catch(e){
+    try{ sessionStorage.removeItem(SS_KEY); sessionStorage.removeItem(SS_SALT); }catch(err){}
+    return false;
+  }
+}
+async function submitPw(pw){
+  const err=document.getElementById('lock-err');
+  const btn=document.getElementById('lock-go');
+  err.textContent='正在验证…';
+  btn.disabled=true;
+  try{
+    const key=await deriveKey(pw);
+    await unlockWithKey(key);
+    const raw=await crypto.subtle.exportKey('raw', key);
+    try{
+      sessionStorage.setItem(SS_KEY, bytesToB64(raw));
+      sessionStorage.setItem(SS_SALT, CRYPTO.salt);
+    }catch(e){}
+    err.textContent='';
+  }catch(e){
+    err.textContent='密码不对，或数据无法解密，请重试';
+  }finally{
+    btn.disabled=false;
+  }
+}
+document.getElementById('lock-form').addEventListener('submit', ev=>{
+  ev.preventDefault();
+  const pw=document.getElementById('pw').value;
+  if(!pw){ document.getElementById('lock-err').textContent='请输入密码'; return; }
+  submitPw(pw);
+});
+(async()=>{
+  const ok=await trySession();
+  if(!ok) document.getElementById('pw').focus();
+})();
 </script>
 </body></html>
