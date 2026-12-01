@@ -1,0 +1,50 @@
+name: Rebuild GitHub Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect and restore Pages from main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API: https://api.github.com/repos/zfengyuan2023-debug/zfengyuan2023-debug.github.io/pages
+        run: |
+          set -e
+          hdr=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+          echo "=== GET /pages ==="
+          code=$(curl -sS -o /tmp/pages.json -w "%{http_code}" "${hdr[@]}" "$API" || true)
+          echo "HTTP $code"
+          cat /tmp/pages.json
+          echo
+          if [ "$code" = "404" ]; then
+            echo "=== POST /pages (enable from main /) ==="
+            code=$(curl -sS -o /tmp/pages-create.json -w "%{http_code}" "${hdr[@]}" \
+              -X POST "$API" -d '{"source":{"branch":"main","path":"/"}}' || true)
+            echo "HTTP $code"
+            cat /tmp/pages-create.json
+            echo
+          else
+            echo "=== PUT /pages (ensure source is main /) ==="
+            code=$(curl -sS -o /tmp/pages-put.json -w "%{http_code}" "${hdr[@]}" \
+              -X PUT "$API" -d '{"source":{"branch":"main","path":"/"}}' || true)
+            echo "HTTP $code"
+            cat /tmp/pages-put.json
+            echo
+          fi
+          echo "=== POST /pages/builds ==="
+          code=$(curl -sS -o /tmp/pages-build.json -w "%{http_code}" "${hdr[@]}" \
+            -X POST "$API/builds" || true)
+          echo "HTTP $code"
+          cat /tmp/pages-build.json
+          echo
+          echo "=== GET /pages (final) ==="
+          curl -sS "${hdr[@]}" "$API" || true
+          echo
+          echo "=== GET /pages/builds ==="
+          curl -sS "${hdr[@]}" "$API/builds" || true
+          echo
