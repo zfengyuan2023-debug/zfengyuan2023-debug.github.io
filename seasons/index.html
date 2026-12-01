@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春夏秋冬产品收录</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:#131921;color:#fff}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:360px;background:#232f3e;border-radius:10px;padding:28px 24px 24px;box-shadow:0 8px 28px #0006}
+h1{margin:0 0 8px;font-size:18px;font-weight:650}
+p.lead{margin:0 0 18px;color:#bbb;font-size:13px;line-height:1.5}
+input{width:100%;padding:10px 12px;border-radius:6px;border:1px solid #485769;background:#fff;color:#111;font-size:16px}
+button{margin-top:12px;width:100%;padding:10px 12px;border:0;border-radius:6px;background:#febd69;color:#111;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.7;cursor:wait}
+#lock-err{min-height:1.4em;margin:10px 0 0;color:#ffb4b4;font-size:13px}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form class="box" id="lock-form" autocomplete="off">
+    <h1>春夏秋冬产品收录</h1>
+    <p class="lead">此站点已加密，输入访问密码后才能查看。</p>
+    <input id="pw" type="password" name="password" autocomplete="current-password" placeholder="请输入密码" autofocus>
+    <button type="submit" id="lock-go">进入</button>
+    <p id="lock-err"></p>
+  </form>
+</div>
+<script src="../site-lock.js"></script>
+<script>SiteLock.unlockPage("index.enc.json");</script>
+</body></html>
