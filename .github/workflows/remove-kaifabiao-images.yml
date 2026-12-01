@@ -1,0 +1,38 @@
+name: remove-kaifabiao-plaintext-images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Remove raw thumbnails, keep encrypted packs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -d kaifabiao/images ]; then
+            echo "no kaifabiao/images directory"
+            exit 0
+          fi
+          mkdir -p /tmp/keep
+          if [ -d kaifabiao/images/packs ]; then
+            cp -a kaifabiao/images/packs /tmp/keep/packs
+          fi
+          git rm -r kaifabiao/images
+          mkdir -p kaifabiao/images
+          if [ -d /tmp/keep/packs ]; then
+            cp -a /tmp/keep/packs kaifabiao/images/packs
+            git add kaifabiao/images/packs
+          fi
+          git status --porcelain | head
+          if git diff --cached --quiet && git diff --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Remove plaintext kaifabiao product thumbnails from the current tree"
+          git push origin HEAD:main
