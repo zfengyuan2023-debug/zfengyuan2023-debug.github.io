@@ -1,13 +1,14 @@
 # 产品流水线 (pipeline) — 已加密
 - 页面: index.html（密码壳）+ index.enc.json（加密页面）
-- 数据: pipeline.enc.json（AES-GCM 密文，与站点同一密码）
-- 读/写请用 /workspace/pipeline/tools/sitecrypt.py（get pipeline / put-prep）
+- 流水线数据: pipeline.enc.json
+- 想做标记: kaifabiao/marks.json（用户在开发表点「想做」并同步后写入）
+- 两个页面展示同一份合并结果：所有 tag=want 的产品；备注以 marks 为准；若 pipeline 里已有该 ASIN 则用其状态，否则显示「待入库」。
+- 读/写请用 /workspace/pipeline/tools/sitecrypt.py（get pipeline / get marks / wants / put-prep）
 
-状态流转: 待运营 → 运营中 → 待美工 → 美工中 → 完成
+状态流转: 待入库 → 待运营 → 运营中 → 待美工 → 美工中 → 完成
 
-## 行字段
+## 行字段（pipeline.enc.json）
 id, date, asin, name, price, profit, margin, note, image, status, opsOutput, artOutput, updatedAt, source
 
-- image: 开发表加密图包中的路径，格式 `YYYY-MM-DD/ASIN.svg`（对应 kaifabiao/images/packs/YYYY-MM-DD.enc.json 里的文件名）。页面解密后显示缩略图，仓库里不要放明文 ASIN 图片。
-- note: 主人在开发表「我的备注」里写的要求（可含 1688 链接）。页面「做什么产品」列 = 中文名 + 备注（链接可点）。
-- 新行入库时请同时填写 image（日期与 ASIN 与开发表一致）。
+- image: `YYYY-MM-DD/ASIN.svg`（对应 kaifabiao/images/packs/YYYY-MM-DD.enc.json）
+- 例程把「待入库」的想做产品写入 pipeline.enc.json 时，请带上 image，并把 status 设为 待运营。
