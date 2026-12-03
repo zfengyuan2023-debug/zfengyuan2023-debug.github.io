@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德国站产品流水线</title>
+<style>
+  :root{--ink:#1c1914;--muted:#6b6459;--line:#e6e0d4;--bg:#f6f4ef;--accent:#1f4e79}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:#1b2a41;color:#fff;padding:22px 20px}
+  header h1{margin:0 0 4px;font-size:22px}
+  header p{margin:2px 0;font-size:13px;color:#d7deea}
+  header a{color:#ffd47a}
+  main{max-width:1280px;margin:0 auto;padding:16px 20px 40px}
+  .summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:1000px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#efece5;white-space:nowrap}
+  td.num{white-space:nowrap}
+  .st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .s0{background:#fff3dd;color:#9a5b00}.s1{background:#e3eefa;color:#1f4e79}
+  .s2{background:#f1e6fa;color:#6a2c91}.s3{background:#e3eefa;color:#1f4e79}.s4{background:#e6f6ee;color:#0f7a4a}
+  .out{white-space:pre-wrap;word-break:break-all;max-width:280px}
+  .muted{color:var(--muted)}
+  #msg{padding:20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>德国站产品流水线</h1>
+  <p>开发表确认「想做」→ 运营写 Listing → 美工做图 → 完成。数据文件：<a href="pipeline.json">pipeline.json</a></p>
+  <p id="updated">加载中…</p>
+</header>
+<main>
+  <div class="summary" id="summary"></div>
+  <div class="wrap">
+    <table>
+      <thead><tr>
+        <th>日期</th><th>ASIN</th><th>中文名</th><th>售价</th><th>利润率</th><th>我的备注（要求）</th>
+        <th>状态</th><th>运营产出</th><th>美工产出</th><th>更新时间</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="msg" hidden></div>
+  </div>
+</main>
+<script>
+(function(){
+  var filter='all', data=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function linkify(s){
+    return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  }
+  function fmtTime(t){ if(!t) return ''; var d=new Date(t); if(isNaN(d)) return esc(t);
+    return d.toLocaleString('zh-CN',{timeZone:'Asia/Tokyo',hour12:false}).replace(/\//g,'-'); }
+  function render(){
+    var sts=data.statuses, rows=data.rows||[];
+    var counts={}; sts.forEach(function(s){counts[s]=0}); rows.forEach(function(r){counts[r.status]=(counts[r.status]||0)+1});
+    var h='<span class="chip'+(filter==='all'?' on':'')+'" data-f="all">全部 '+rows.length+'</span>';
+    sts.forEach(function(s){h+='<span class="chip'+(filter===s?' on':'')+'" data-f="'+esc(s)+'">'+esc(s)+' '+counts[s]+'</span>'});
+    document.getElementById('summary').innerHTML=h;
+    var shown=rows.filter(function(r){return filter==='all'||r.status===filter});
+    var tb=document.getElementById('rows'), msg=document.getElementById('msg');
+    if(!shown.length){tb.innerHTML='';msg.hidden=false;msg.textContent='暂无记录';return}
+    msg.hidden=true;
+    tb.innerHTML=shown.map(function(r){
+      var i=Math.max(0,sts.indexOf(r.status));
+      return '<tr><td class="num">'+esc(r.date)+'</td>'+
+        '<td class="num"><a href="https://www.amazon.de/dp/'+esc(r.asin)+'" target="_blank" rel="noopener">'+esc(r.asin)+'</a></td>'+
+        '<td>'+esc(r.name)+'</td><td class="num">'+esc(r.price)+'</td><td class="num">'+esc(r.margin)+'</td>'+
+        '<td>'+esc(r.note)+'</td><td><span class="st s'+i+'">'+esc(r.status)+'</span></td>'+
+        '<td class="out">'+(r.opsOutput?linkify(r.opsOutput):'<span class="muted">—</span>')+'</td>'+
+        '<td class="out">'+(r.artOutput?linkify(r.artOutput):'<span class="muted">—</span>')+'</td>'+
+        '<td class="num muted">'+fmtTime(r.updatedAt)+'</td></tr>';
+    }).join('');
+  }
+  document.getElementById('summary').addEventListener('click',function(e){
+    var c=e.target.closest('.chip'); if(!c||!data) return; filter=c.getAttribute('data-f'); render();
+  });
+  function load(){
+    fetch('pipeline.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(d){data=d;document.getElementById('updated').textContent='数据更新于 '+fmtTime(d.updatedAt)+'（东京时间）';render()})
+    .catch(function(e){document.getElementById('updated').textContent='加载失败：'+e.message});
+  }
+  load(); setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
