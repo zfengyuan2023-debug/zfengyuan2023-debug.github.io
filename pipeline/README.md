@@ -12,3 +12,22 @@ id, date, asin, name, price, profit, margin, note, image, status, opsOutput, art
 
 - image: `YYYY-MM-DD/ASIN.svg`（对应 kaifabiao/images/packs/YYYY-MM-DD.enc.json）
 - 例程把「待入库」的想做产品写入 pipeline.enc.json 时，请带上 image，并把 status 设为 待运营。
+
+
+## 发布运营 / 美工交付
+把 listing  markdown、图片目录和可选 zip 加密进仓库（目录名是 row id 的哈希，路径中不含 ASIN）：
+
+```bash
+python3 /workspace/pipeline/tools/sitecrypt.py publish-row \
+  --id 2026-12-02_B0H9L6M7YC \
+  --listing /path/to/listing.md \
+  --images /path/to/images-folder \
+  --zip /path/to/set.zip \
+  --out /workspace/pipeline/packed_deliver
+```
+
+然后将输出目录 repo/pipeline/ 下的文件推到 zfengyuan2023-debug/zfengyuan2023-debug.github.io 的 main 分支：
+- pipeline/pipeline.enc.json
+- pipeline/deliverables/<hash>/listing.enc.json
+- pipeline/deliverables/<hash>/images.enc.json
+- pipeline/deliverables/<hash>/set.zip.enc.json
