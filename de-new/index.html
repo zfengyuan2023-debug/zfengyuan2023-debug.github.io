@@ -31,7 +31,7 @@ main{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:
 .panel{border-top:1px solid #eee;padding:4px 8px 8px;font-size:11px;line-height:1.55;color:#333}
 .panel .row{display:flex;gap:4px}.panel .k{flex:0 0 52px;color:#888;white-space:nowrap}.panel .v{flex:1;min-width:0;word-break:break-all}
 .badge{display:inline-block;padding:0 5px;border-radius:2px;font-weight:700;font-size:10px;line-height:16px}
-.fba{background:#ff9900;color:#111}.amz{background:#146eb4;color:#fff}.fbm{background:#ddd;color:#333}.ss{background:#0f766e;color:#fff}
+.fba{background:#ff9900;color:#111}.amz{background:#146eb4;color:#fff}.fbm{background:#ddd;color:#333}.ss{background:#0f766e;color:#fff}.pn{font-size:10px;font-weight:600;color:#0f766e;background:#e6f4f1;border-radius:2px;padding:0 4px;vertical-align:middle;margin-left:4px}.pn.warn{color:#9a3412;background:#ffedd5}
 .new{background:#067d62;color:#fff;margin-left:4px}
 .est{color:#c45500} .copy{cursor:pointer;color:#0066c0}
 .empty{grid-column:1/-1;text-align:center;padding:40px;color:#666}
@@ -142,11 +142,11 @@ document.querySelectorAll('.g[data-k]').forEach(g=>g.addEventListener('click',e=
 let tm; document.getElementById('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(render,180)};
 
 function unpack(r){
-  const [a,t,img,p,br,sel,cc,ful,off,rt,rv,fa,fs,bought,est,ss,bsr,bsrN,bsr2,bsr2N,nv,w,pw,dims,tier,fee,dept,days,head,margin,hol,ssSrc,parentEst,parentRev,ssLab,itemDims,ssFee,faDays]=r;
+  const [a,t,img,p,br,sel,cc,ful,off,rt,rv,fa,fs,bought,est,ss,bsr,bsrN,bsr2,bsr2N,nv,w,pw,dims,tier,fee,dept,days,head,margin,hol,ssSrc,parentEst,parentRev,ssLab,itemDims,ssFee,faDays,pnote]=r;
   return {a,t,i:img?('https://m.media-amazon.com/images/I/'+img+'._AC_UL320_.jpg'):'',p,br,sel,cc,ful:ful||'',off,rt,rv,fa,fs,bought:bought||null,est:est||null,ss,bsr:bsr||null,bsrN,bsr2:bsr2||null,bsr2N,nv:nv||null,w:w||null,pw:pw||null,dims,tier,fee:fee||null,dept,days:days>=0?days:null,head:head||null,margin:margin==null?null:margin,
           holidays:(hol||'').split(',').filter(Boolean),
           ssSrc:!!ssSrc, parentEst:parentEst||null, parentRev:parentRev||null, ssLab:ssLab||'',
-          itemDims:itemDims||'', ssFee:ssFee||null, faDays:(faDays!=null&&faDays>=0)?faDays:null,
+          itemDims:itemDims||'', ssFee:ssFee||null, pnote:pnote||'', faDays:(faDays!=null&&faDays>=0)?faDays:null,
           u:'https://www.amazon.de/dp/'+a, band:p<10?'lt10':p<=80?'10-80':'gt80'};
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -187,6 +187,12 @@ function render(){
   document.getElementById('info').innerHTML='筛选结果 '+LIST.length+' 个 · 其中已识别 FBA '+fba+' · <span class="tip" title="'+esc(META.note||'')+'">费用与毛利率均为估算，悬停查看公式</span> · 标“约”的上架日期按 ASIN 编号估算';
   more();
 }
+const PNOTE={
+  ss:' <span class="pn tip" title="价格取自卖家精灵（欧元）；我们抓取的价格可能是美元或人民币原价">卖家精灵价</span>',
+  cny:' <span class="pn tip" title="亚马逊页面按人民币显示，已按 1 EUR = 7.4689 CNY 换算，待重新核对">人民币换算</span>',
+  usd:' <span class="pn warn tip" title="抓取时页面按美元显示，数字未换算，实际欧元价约为该数字的 0.9 倍，待重新核对">价格待核</span>',
+  usdc:' <span class="pn tip" title="亚马逊页面按美元显示，已换算为欧元，待重新核对">美元换算</span>'
+};
 function row(k,v){return `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`}
 function card(x,i){
   const ful=x.ful==='FBA'?'<span class="badge fba">FBA</span>':x.ful==='AMZ'?'<span class="badge amz">亚马逊自营</span>':x.ful==='FBM'?'<span class="badge fbm">FBM</span>':'<span class="badge fbm">配送未知</span>';
@@ -206,7 +212,7 @@ function card(x,i){
     <a class="im" href="${x.u}" target="_blank" rel="noopener"><span class="no">#${i+1}</span>${x.i?`<img loading="lazy" src="${esc(x.i)}" alt="">`:''}</a>
     <a class="ttl" href="${x.u}" target="_blank" rel="noopener" title="${esc(x.t)}">${esc(x.t)}</a>
     <div class="meta">${x.rt?`<span class="stars">★ ${x.rt}</span> · `:''}${num(x.rv||0)} 条评论</div>
-    <div class="pr">${eur(x.p)}</div>
+    <div class="pr">${eur(x.p)}${PNOTE[x.pnote]||''}</div>
     <div class="panel">
       ${row('ASIN', `<span class="copy" onclick="copy('${x.a}')">${x.a}</span>`)}
       ${row('品牌', esc(x.br||'—'))}
@@ -216,7 +222,7 @@ function card(x,i){
       ${row('大类BSR', x.bsr?('#'+num(x.bsr)+(x.bsrN?' · '+esc(x.bsrN):'')):'—')}
       ${row('小类BSR', x.bsr2?('#'+num(x.bsr2)+(x.bsr2N?' · '+esc(x.bsr2N):'')):'—')}
       ${row('月销量', sales)}
-      ${x.parentEst?row('父体月销', num(x.parentEst)+(x.parentRev?(' · '+eur(x.parentRev)):'')) :''}
+      ${x.parentEst?row('父体月销', num(x.parentEst)+(x.parentRev?(' · '+num(Math.round(x.parentRev))+' €'):'')) :''}
       ${row('月销售额', rev)}
       ${row('FBA费用', fee)}
       ${row('头程', head)}
