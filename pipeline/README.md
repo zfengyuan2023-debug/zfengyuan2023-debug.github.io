@@ -31,3 +31,5 @@ python3 /workspace/pipeline/tools/sitecrypt.py publish-row \
 - pipeline/deliverables/<hash>/listing.enc.json
 - pipeline/deliverables/<hash>/images.enc.json
 - pipeline/deliverables/<hash>/set.zip.enc.json
+
+图片按单张加密为 pipeline/deliverables/<hash>/img/<filename>.enc.json（避免单文件超过 GitHub 工具 8MB 限制）。页面解密后可单张下载，或在浏览器里按官方清单打包成 ZIP（含 README）。
