@@ -149,7 +149,7 @@ function unpack(r){
           itemDims:itemDims||'', ssFee:ssFee||null, pnote:pnote||'', faDays:(faDays!=null&&faDays>=0)?faDays:null,
           u:'https://www.amazon.de/dp/'+a, band:p<10?'lt10':p<=80?'10-80':'gt80'};
 }
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]))}
 function eur(n){return n==null?'—':Number(n).toFixed(2).replace('.',',')+' €'}
 function num(n){return n==null?'—':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function copy(a){navigator.clipboard&&navigator.clipboard.writeText(a)}
