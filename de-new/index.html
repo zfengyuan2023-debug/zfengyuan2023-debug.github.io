@@ -39,13 +39,40 @@ main{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:
 .tip{cursor:help;border-bottom:1px dashed #888}
 #lock{display:none;position:fixed;inset:0;z-index:100;background:#131921;color:#fff;align-items:center;justify-content:center;padding:24px}
 body:not(.unlocked) #lock{display:flex}
-body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) #more{display:none}
+body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) #more,body:not(.unlocked) #kwview{display:none}
 #lock .box{width:100%;max-width:360px;background:#232f3e;border-radius:10px;padding:28px 24px 24px;box-shadow:0 8px 28px #0006}
 #lock h2{margin:0 0 8px;font-size:18px;font-weight:650}
 #lock p.lead{margin:0 0 18px;color:#bbb;font-size:13px;line-height:1.5}
 #lock input{width:100%;padding:10px 12px;border-radius:6px;border:1px solid #485769;background:#fff;color:#111;font-size:16px}
 #lock button{margin-top:12px;width:100%;padding:10px 12px;border:0;border-radius:6px;background:#febd69;color:#111;font-size:15px;font-weight:700;cursor:pointer}
 #lock button:disabled{opacity:.7;cursor:wait}
+.views{display:inline-flex;gap:4px;margin-left:12px;vertical-align:middle}
+.vbtn{border:1px solid #febd69;background:transparent;color:#febd69;padding:2px 10px;border-radius:12px;cursor:pointer;font-size:12px;font-weight:600}
+.vbtn.on{background:#febd69;color:#111}
+#kwview{padding:10px 12px 30px}
+.kwnote{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:8px 12px;margin-bottom:10px;color:#444;line-height:1.6;font-size:12px}
+.kwnote b{color:#111}
+.kwsec{margin:14px 0 6px;font-size:14px;font-weight:650}
+.kwsec small{font-weight:400;color:#777;margin-left:6px;font-size:11px}
+.kwwrap{overflow-x:auto;background:#fff;border:1px solid #e5e7eb;border-radius:6px}
+table.kw{border-collapse:collapse;width:100%;min-width:1280px;font-size:12px}
+table.kw th{background:#f3f4f6;text-align:left;padding:6px;font-weight:600;color:#333;position:sticky;top:0;white-space:nowrap;border-bottom:1px solid #ddd}
+table.kw td{padding:6px;border-top:1px solid #eee;vertical-align:top}
+table.kw td.n{text-align:right;white-space:nowrap}
+.kp{width:64px;padding:2px 4px}.mx{font-weight:700;color:#067d62}.mx.neg{color:#b91c1c}
+table.kw img{width:64px;height:64px;object-fit:contain}
+.kwt{color:#0066c0;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:300px}
+.sub{color:#777;font-size:11px;margin-top:2px}
+.mk{font-size:10px;white-space:nowrap}.mk .y{color:#067d62}.mk .x{color:#c0392b}
+.gr{display:inline-block;min-width:22px;text-align:center;font-weight:800;border-radius:3px;padding:1px 4px;color:#fff}
+.gS{background:#b91c1c}.gA{background:#ea580c}.gB{background:#ca8a04}.gC{background:#64748b}.gD{background:#94a3b8}.gE{background:#cbd5e1;color:#333}.gX{background:#e5e7eb;color:#555}
+.tr3{color:#fff;background:#7c3aed}.tr2{color:#fff;background:#2563eb}.tr1{color:#fff;background:#0f766e}.tr0{color:#555;background:#e5e7eb}
+.tg{display:inline-block;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:600;white-space:nowrap}
+.pend{color:#9a3412;background:#ffedd5;border-radius:2px;padding:0 4px;font-size:11px}
+table.kd{border-collapse:collapse;margin:4px 0 6px;font-size:11px}
+table.kd th,table.kd td{padding:3px 6px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap}
+table.kd th:first-child,table.kd td:first-child{text-align:left}
+.kbtn{white-space:nowrap;border:1px solid #bbb;background:#fff;border-radius:3px;cursor:pointer;font-size:11px;padding:2px 6px}
 #lock-err{min-height:1.4em;margin:10px 0 0;color:#ffb4b4;font-size:13px}
 </style>
 </head>
@@ -60,7 +87,8 @@ body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) #more{di
   </form>
 </div>
 <header>
-<h1>亚马逊德国站新品雷达<small id="upd"></small></h1>
+<h1>亚马逊德国站新品雷达<span class="views"><button class="vbtn on" data-view="list">新品列表</button><button class="vbtn" data-view="kw">选品（关键词反查）</button></span><small id="upd"></small></h1>
+<div id="listbar">
 <div class="bar">
   <div class="g" data-k="band"><b>价格</b>
     <button class="btn on" data-v="">全部</button>
@@ -106,9 +134,43 @@ body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) #more{di
   <input id="q" placeholder="搜索标题 / ASIN / 品牌 / 卖家">
 </div>
 <div id="info"></div>
+</div>
+<div id="kwbar" style="display:none">
+<div class="bar">
+  <div class="g" data-kk="tier"><b>达标层级</b>
+    <button class="btn on" data-v="">全部</button>
+    <button class="btn" data-v="3">高潜力</button>
+    <button class="btn" data-v="2">优质及以上</button>
+    <button class="btn" data-v="1">基础及以上</button>
+    <button class="btn" data-v="0">未达标</button>
+  </div>
+  <div class="g" data-kk="grade"><b>评级</b>
+    <button class="btn on" data-v="">全部</button>
+    <button class="btn" data-v="SAB">S/A/B</button>
+    <button class="btn" data-v="S">S</button><button class="btn" data-v="A">A</button><button class="btn" data-v="B">B</button>
+    <button class="btn" data-v="C">C</button><button class="btn" data-v="D">D</button><button class="btn" data-v="E">E</button>
+    <button class="btn" data-v="待核实">待核实</button>
+  </div>
+  <div class="g" data-kk="seas"><b>类型</b>
+    <button class="btn on" data-v="">常规+季节</button>
+    <button class="btn" data-v="reg">常规</button>
+    <button class="btn" data-v="seas">季节性</button>
+  </div>
+  <div class="g" data-kk="basis"><b>判断依据</b>
+    <button class="btn on" data-v="main">主关键词</button>
+    <button class="btn" data-v="best">最佳达标词</button>
+  </div>
+  <div class="g"><b>目标毛利率</b><input id="kmargin" type="number" value="10" step="1" style="width:52px">%</div>
+  <div class="g"><b>汇率 1€=</b><input id="krate" type="number" value="7.0" step="0.01" style="width:60px">¥</div>
+  <select id="kdept"><option value="">全部类目</option></select>
+  <input id="kq" placeholder="搜索标题 / ASIN / 关键词">
+</div>
+<div id="kinfo" style="color:#ccc;margin-top:6px;font-size:11px"></div>
+</div>
 </header>
 <main id="grid"></main>
 <button id="more" class="btn" style="color:#111;border-color:#999;display:block">加载更多</button>
+<section id="kwview" style="display:none"></section>
 <script>
 const CRYPTO={"v":1,"kdf":"PBKDF2","hash":"SHA-256","iter":210000,"salt":"5JGxHNbt/g1DYteFyT/3PA==","meta":"meta.json"};
 const SS_KEY='de-new-k', SS_SALT='de-new-salt';
@@ -149,7 +211,7 @@ function unpack(r){
           itemDims:itemDims||'', ssFee:ssFee||null, pnote:pnote||'', faDays:(faDays!=null&&faDays>=0)?faDays:null,
           u:'https://www.amazon.de/dp/'+a, band:p<10?'lt10':p<=80?'10-80':'gt80'};
 }
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'\x26amp;','<':'\x26lt;','>':'\x26gt;','"':'\x26quot;'}[c]))}
 function eur(n){return n==null?'—':Number(n).toFixed(2).replace('.',',')+' €'}
 function num(n){return n==null?'—':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function copy(a){navigator.clipboard&&navigator.clipboard.writeText(a)}
@@ -244,8 +306,180 @@ function more(){
 }
 document.getElementById('more').onclick=more;
 window.addEventListener('scroll',()=>{
-  if(SHOWN<LIST.length && innerHeight+scrollY>document.body.offsetHeight-800) more();
+  if(VIEW==='list' && SHOWN<LIST.length && innerHeight+scrollY>document.body.offsetHeight-800) more();
 });
+
+
+/* ===== 选品（卖家精灵关键词反查） ===== */
+let KW=null, VIEW='list';
+const kst={tier:'',grade:'',seas:'',basis:'main'};
+const TIER_ZH=['未达标','基础','优质','高潜力'];
+const GRADE_ZH={S:'重点开发评估',A:'优先开发评估',B:'进入开发评估',C:'列入备选',D:'谨慎开发',E:'初筛淘汰','待核实':'数据待核实'};
+const DEPT_ZH={kitchen:'厨房、家居与生活',officeproduct:'办公用品与文具','pet-supplies':'宠物用品',sports:'运动与户外休闲'};
+function fx(v,d){return v==null?null:Number(v).toFixed(d).replace('.',',')}
+function pct(v){return v==null?null:(v*100).toFixed(2).replace('.',',')+'%'}
+const MET=[['月搜索量','S',v=>num(v)],['需供比','sdr',v=>fx(v,1)],['商品数','P',v=>num(v)],['搜索转化率','cvr',v=>pct(v)],['预计月购买量','buy',v=>num(Math.round(v))],['有效需求竞争比','E',v=>fx(v,2)]];
+const PEND='<span class="pend">待核实</span>';
+function marks(lv){return '<div class="mk">'+['基','优','高'].map((s,i)=>lv>i?'<span class="y">'+s+'✓</span>':'<span class="x">'+s+'✗</span>').join(' ')+'</div>'}
+function metCell(k,j){
+  if(!k||k[MET[j][1]]==null) return '<td class="n">'+PEND+'</td>';
+  const lv=k.pm?k.pm[j]:0;
+  return '<td class="n" title="'+MET[j][0]+'：基础'+(lv>=1?'达标':'未达标')+'，优质'+(lv>=2?'达标':'未达标')+'，高潜力'+(lv>=3?'达标':'未达标')+'">'+MET[j][2](k[MET[j][1]])+marks(lv)+'</td>';
+}
+function gradeTag(g){return '<span class="gr g'+(g==='待核实'?'X':g)+'">'+(g==='待核实'?'?':g)+'</span><div class="sub">'+(GRADE_ZH[g]||'')+'</div>'}
+function tierTag(t){return t==null?PEND:'<span class="tg tr'+t+'">'+TIER_ZH[t]+'</span>'}
+function basisKw(x){return kst.basis==='best'?(x.best||x.main):x.main}
+function r2(x){return Math.round(x*100)/100}
+function stdFee(F,dims,w){
+  const today=new Date().toISOString().slice(0,10);
+  const peak=today>=F.peakStart && today<=F.peakEnd;
+  const tiers=peak?F.tiersPeak:F.tiersOff, over=peak?F.overPeak:F.overOff;
+  if(!w && !dims) return null;
+  if(!w){ const [L,W,H]=dims; w=L*W*H/5000*1000; if(w<=0) return null; }
+  dims=dims||[1,1,1]; const [L,W,H]=dims;
+  for(const [name,ml,mw,mh,mk,bands,useDim] of tiers){
+    if(L<=ml+0.2 && W<=mw+0.2 && H<=mh+0.2 && w<=mk*1000+1){
+      const charge=useDim?Math.max(w,L*W*H/5000*1000):w;
+      let fee=bands[bands.length-1][1];
+      for(const [mg,f] of bands){ if(charge<=mg){fee=f;break;} }
+      return {tier:name,fee:r2(fee*F.fuel),charge};
+    }
+  }
+  const charge=Math.max(w,L*W*H/5000*1000);
+  for(const [mw2,ml,mw,mh,bg,bf,pk,name] of over){
+    if(w<=mw2 && L<=ml && W<=mw && H<=mh) return {tier:name,fee:r2((bf+Math.max(0,(charge-bg)/1000)*pk)*F.fuel),charge};
+  }
+  for(const [mw2,bf] of F.special){ if(w<=mw2) return {tier:'特殊超大件',fee:r2(bf*F.fuel),charge:w}; }
+  return {tier:'特殊超大件',fee:r2((51.99+(w/1000-60)*0.36)*F.fuel),charge:w};
+}
+function lowFee(F,dims,w){
+  if(!dims||!w) return null; const [L,W,H]=dims;
+  for(const [name,ml,mw,mh,bands] of F.low){
+    if(L<=ml+0.2 && W<=mw+0.2 && H<=mh+0.2){ for(const [mg,f] of bands){ if(w<=mg+1) return {tier:name,fee:r2(f*F.fuel)}; } }
+  }
+  return null;
+}
+function kwCalc(x,price){
+  const F=KW&&KW.fee; const sz=x.sz||{};
+  if(!F||!price||(!sz.d&&!sz.w)) return null;
+  const s=stdFee(F,sz.d,sz.w); if(!s) return null;
+  let tier=s.tier, fee=s.fee, low=false;
+  const cap=F.lowCapDepts.includes(x.dept)?F.lowCapLow:F.lowCap;
+  if(price<=cap && sz.d && sz.w){ const lp=lowFee(F,sz.d,sz.w); if(lp && lp.fee<fee){tier=lp.tier;fee=lp.fee;low=true;} }
+  const m=(+document.getElementById('kmargin').value||0)/100, rate=+document.getElementById('krate').value||F.rate;
+  const charge=s.charge||sz.w||0, head=charge/1000*F.headCnyKg;
+  const net=price/(1+F.vat), ref=price*F.ref;
+  const maxEur=net*(1-m)-ref-fee;
+  return {tier,fee,low,charge,head,ref,net,max:maxEur*rate-head,rate,m};
+}
+const PRICE_OVR={};
+function costCells(x){
+  const price=PRICE_OVR[x.a]!=null?PRICE_OVR[x.a]:x.p;
+  const c=kwCalc(x,price); const sz=x.sz||{};
+  const src={site:'站点',ss:'卖家精灵'};
+  const szTxt=(sz.d?sz.d.map(v=>String(v).replace('.',',')).join('×')+' cm':'尺寸缺失')+' / '+(sz.w?Math.round(sz.w)+' g':'重量缺失')+'（'+[sz.sd&&('尺寸:'+src[sz.sd]),sz.sw&&('重量:'+src[sz.sw])].filter(Boolean).join('，')+'）';
+  if(!c) return {fee:PEND,max:PEND+'<div class="sub">尺寸重量待核实</div>'};
+  const tip='售价 '+eur(price)+'；不含税 '+eur(c.net)+'；推荐费15% '+eur(c.ref)+'；FBA '+eur(c.fee)+'（'+c.tier+(c.low?'，低价FBA':'')+'）；头程 '+c.head.toFixed(2)+' 元（计费重 '+Math.round(c.charge)+' g×13元/kg）；目标毛利率 '+(c.m*100).toFixed(0)+'%；汇率 '+c.rate+'；'+szTxt;
+  return {fee:'<span class="tip" title="'+esc(tip)+'">'+eur(c.fee)+'</span><div class="sub">'+esc(c.tier)+(c.low?' · 低价FBA':'')+'</div>'+((sz.d&&sz.w)?'':'<div class="sub">'+(sz.d?'重量缺失':'尺寸缺失')+'，估算</div>'),
+          max:'<span class="mx'+(c.max<0?' neg':'')+' tip" title="'+esc(tip)+'">¥'+c.max.toFixed(2).replace('.',',')+'</span>'+(c.max<0?'<div class="sub">该售价下无利润空间</div>':'')};
+}
+function kwPrice(inp,a){
+  const v=parseFloat(String(inp.value).replace(',','.'));
+  const x=(KW.items||[]).find(y=>y.a===a); if(!x) return;
+  if(isNaN(v)||v<=0){ delete PRICE_OVR[a]; } else PRICE_OVR[a]=v;
+  const tr=inp.closest('tr'); const cc=costCells(x);
+  tr.querySelector('.cfee').innerHTML=cc.fee; tr.querySelector('.cmax').innerHTML=cc.max;
+}
+function kwMatch(x){
+  const k=basisKw(x);
+  if(kst.tier!==''){ if(!k||k.tier==null) return false; const t=+kst.tier; if(t===0? k.tier!==0 : k.tier<t) return false; }
+  if(kst.grade){ const g=k?k.grade:'待核实'; if(kst.grade==='SAB'? !'SAB'.includes(g)||g==='待核实' : g!==kst.grade) return false; }
+  const d=document.getElementById('kdept').value; if(d && x.dept!==d) return false;
+  const q=document.getElementById('kq').value.trim().toLowerCase();
+  if(q && !(x.t+' '+x.a+' '+(x.kws||[]).map(k=>k.k+' '+(k.zh||'')).join(' ')).toLowerCase().includes(q)) return false;
+  return true;
+}
+function kwRow(x,i){
+  const k=basisKw(x)||null;
+  const u='https://www.amazon.de/dp/'+x.a;
+  const img=x.img?'https://m.media-amazon.com/images/I/'+x.img+'._AC_UL160_.jpg':'';
+  const sales=x.ss?(x.ssSrc==='child'?esc(x.ssLab||num(x.ss)+'+'):num(x.ss)+'（父体）'):'—';
+  const ful=x.ful==='FBA'?'<span class="badge fba">FBA</span>':(x.ful?'<span class="badge fbm">'+esc(x.ful)+'</span>':'');
+  const kwc=k?('<b>'+esc(k.k)+'</b><div class="sub">'+esc(k.zh||'')+(k.sh!=null?' · 流量占比 '+pct(k.sh):'')+'</div>'+(kst.basis==='main'&&x.mainFb?'<span class="pend">无完整指标的词，待核实</span>':'')+(kst.basis==='best'&&!x.best?'<div class="sub">无达标词，显示主关键词</div>':'')):PEND;
+  const best=x.best?('<b>'+esc(x.best.k)+'</b><div class="sub">'+TIER_ZH[x.best.tier]+' · E '+fx(x.best.E,2)+'</div>'):'<span class="sub">无</span>';
+  const nq='<div class="sub">达标词 '+x.nq[0]+' 个'+(x.nq[1]?'（优质 '+x.nq[1]+(x.nq[2]?'，高潜力 '+x.nq[2]:'')+'）':'')+' / 共 '+x.nkw+' 词</div>';
+  const seas=x.seas?'<div class="sub"><span class="pend" title="'+esc(x.why)+'">季节性 · 旺季数据待核实</span></div>':'';
+  let h='<tr><td class="n">'+(i+1)+'</td><td><a href="'+u+'" target="_blank" rel="noopener">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+'</a></td>'+
+    '<td><a class="kwt" href="'+u+'" target="_blank" rel="noopener" title="'+esc(x.t)+'">'+esc(x.t)+'</a><div class="sub"><span class="copy" onclick="copy(\''+x.a+'\')">'+x.a+'</span> · '+eur(x.p)+' '+ful+'</div>'+
+    '<div class="sub">卖家精灵月销 '+sales+' · '+esc(DEPT_ZH[x.dept]||x.dept||'')+' · 反查 '+esc(x.date)+(x.onsite?'':' · 已不在新品列表')+'</div>'+seas+'</td>'+
+    '<td><input class="kp" type="number" step="0.01" value="'+(PRICE_OVR[x.a]!=null?PRICE_OVR[x.a]:x.p)+'" oninput="kwPrice(this,\''+x.a+'\')" title="改售价后实时重算 FBA 费用和最高采购价"></td>'+
+    (()=>{const cc=costCells(x);return '<td class="cfee">'+cc.fee+'</td><td class="cmax">'+cc.max+'</td>'})()+
+    '<td style="max-width:220px">'+kwc+'</td>';
+  for(let j=0;j<6;j++) h+=metCell(k,j);
+  h+='<td>'+gradeTag(k?k.grade:'待核实')+'</td><td>'+tierTag(k?k.tier:null)+'</td><td style="max-width:200px">'+best+nq+'</td>'+
+     '<td><button class="kbtn" onclick="kwDet(this,\''+x.a+'\')">关键词</button></td></tr>';
+  return h;
+}
+function kwDet(btn,a){
+  const tr=btn.closest('tr'); const nx=tr.nextElementSibling;
+  if(nx && nx.classList.contains('det')){ nx.remove(); return; }
+  const x=(KW.items||[]).find(y=>y.a===a); if(!x) return;
+  const rows=(x.kws||[]).map(k=>'<tr><td>'+esc(k.k)+(k.zh?' <span class="sub">'+esc(k.zh)+'</span>':'')+'</td><td>'+(k.sh!=null?pct(k.sh):'—')+'</td>'+
+    MET.map((m,j)=>'<td>'+(k[m[1]]==null?'待核实':m[2](k[m[1]])+(k.pm?(k.pm[j]>=1?' ✓':' ✗'):''))+'</td>').join('')+
+    '<td>'+(k.grade||'')+'</td><td>'+(k.tier==null?'待核实':TIER_ZH[k.tier])+'</td><td>'+(k.mom!=null?pct(k.mom):'—')+'</td><td>'+(k.yoy!=null?pct(k.yoy):'—')+'</td></tr>').join('');
+  tr.insertAdjacentHTML('afterend','<tr class="det"><td></td><td colspan="16"><table class="kd"><tr><th>关键词（流量占比前10'+(x.best?'，含最佳达标词':'')+'）</th><th>流量占比</th>'+MET.map(m=>'<th>'+m[0]+'</th>').join('')+'<th>评级</th><th>层级</th><th>搜索量环比</th><th>搜索量同比</th></tr>'+rows+'</table><div class="sub">✓/✗ 为该指标是否达到基础标准。</div></td></tr>');
+}
+function kwTable(list,title,hint){
+  const hd='<tr><th>#</th><th>图片</th><th>商品</th><th>售价 €（可改）</th><th>FBA费用</th><th>最高采购价</th><th>'+(kst.basis==='best'?'最佳达标词':'主关键词')+'</th>'+MET.map(m=>'<th>'+m[0]+'</th>').join('')+'<th>评级</th><th>达标层级</th><th>最佳达标词 / 达标词数</th><th></th></tr>';
+  return '<div class="kwsec">'+title+' '+list.length+' 个<small>'+hint+'</small></div><div class="kwwrap"><table class="kw">'+hd+(list.length?list.map(kwRow).join(''):'<tr><td colspan="18" class="sub" style="padding:16px">没有符合条件的商品</td></tr>')+'</table></div>';
+}
+function kwRender(){
+  const v=document.getElementById('kwview');
+  if(!KW){ v.innerHTML='<div class="kwnote">选品数据还没有生成。</div>'; return; }
+  if(KW.error){ v.innerHTML='<div class="kwnote">选品数据读取失败，请刷新重试。</div>'; return; }
+  const E=x=>{const k=basisKw(x);return k&&k.E!=null?k.E:-1};
+  const L=(KW.items||[]).filter(kwMatch).sort((a,b)=>E(b)-E(a));
+  const reg=L.filter(x=>!x.seas), sea=L.filter(x=>x.seas);
+  const nod=(KW.nodata||[]).length;
+  document.getElementById('kinfo').textContent='已反查 '+KW.done+' 个（有关键词数据 '+(KW.items||[]).length+'，无数据 '+nod+'） · 队列剩余 '+KW.queue+' 个（重点类目 FBA 新品，按卖家精灵销量排序） · 关键词数据更新：'+(KW.kwUpdated||'—')+' · 当前显示 '+L.length+' 个';
+  const note='<div class="kwnote"><b>亚马逊德国站选品指标（内部参考标准，非官方，不作为绝对淘汰依据）</b><br>'+
+   '数据来源：卖家精灵关键词反查（德国站，近30天），每个商品取<b>主关键词</b>＝流量占比最高且月搜索量、商品数、购买率都有数据的词；搜索转化率＝卖家精灵“购买率”。缺数据的指标标“待核实”，不估算。<br>'+
+   '需供比＝月搜索量÷商品数；预计月购买量＝月搜索量×搜索转化率；有效需求竞争比＝月搜索量×搜索转化率÷商品数（＝需供比×搜索转化率）。<br>'+
+   '<b>基础</b>：搜索量≥3000、需供比≥50、商品数≤1000、转化率≥3%、预计购买量≥300、竞争比≥5；<b>优质</b>：≥10000、≥100、≤500、≥5%、≥500、≥10；<b>高潜力</b>：≥20000、≥200、≤200、≥8%、≥1000、≥20。六项全部达标才算该层级；每格下方“基/优/高 ✓✗”为该项是否达标。<br>'+
+   '评级按有效需求竞争比：S≥20 重点开发评估；A 10–20 优先开发评估；B 5–10 进入开发评估；C 3–5 列入备选；D 1–3 谨慎开发；E＜1 初筛淘汰。按竞争比从高到低排序，不做重复加权的综合打分。<br>'+
+   '季节性商品＝带节日标签或标题/主词含明显季节词，单独列出；网页导出没有历年月度数据，旺季表现标“待核实”。最终是否开发还要结合实际销量、新品表现、利润率、专利及合规风险。<br>'+
+   '<b>最高采购价</b>（按目标毛利率倒推，默认 10%、汇率 1€=7.0¥，可在上方修改；售价可逐行修改）：最高采购价(¥)＝[售价÷1.19×(1−目标毛利率) − 售价×15%推荐费 − FBA费用]×汇率 − 计费重(kg)×13元头程。毛利率＝利润÷不含税售价，与新品列表口径一致。'+
+   'FBA费用按亚马逊《价目表 欧洲费用》（2026-11-02 起生效）“仅限德国”标准费率（高峰期 2026-10-15 至 2027-01-14 用高峰期费率）×2%燃油附加费；售价（含税）≤€20（厨房、办公类 ≤€11）且为信封或≤400 g 小包裹时按低价亚马逊物流费率（不计体积重、无高峰期加价）。计费重：信封用实重，包裹及以上取实重与长×宽×高÷5000 的较大值。尺寸重量优先用站点抓取数据，缺失时用卖家精灵包装（再其次商品）尺寸重量；都缺失标“待核实”。</div>';
+  v.innerHTML=note+(kst.seas!=='seas'?kwTable(reg,'常规产品','按有效需求竞争比从高到低'):'')+(kst.seas!=='reg'?kwTable(sea,'季节性产品','旺季数据待核实；按有效需求竞争比从高到低'):'')+
+    (nod&&!kst.seas?'<div class="sub" style="margin-top:10px">无关键词数据（卖家精灵反查为空，不再重复反查）：'+KW.nodata.map(n=>n.a).join('、')+'</div>':'');
+}
+function kwSetup(){
+  const sel=document.getElementById('kdept');
+  sel.querySelectorAll('option:not([value=""])').forEach(o=>o.remove());
+  const c={}; ((KW&&KW.items)||[]).forEach(x=>c[x.dept]=(c[x.dept]||0)+1);
+  Object.keys(c).forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=(DEPT_ZH[d]||d)+'（'+c[d]+'）';sel.appendChild(o)});
+}
+function setView(v){
+  VIEW=v;
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  const kw=v==='kw';
+  document.getElementById('listbar').style.display=kw?'none':'';
+  document.getElementById('kwbar').style.display=kw?'':'none';
+  document.getElementById('grid').style.display=kw?'none':'';
+  document.getElementById('more').style.display=kw?'none':(SHOWN<LIST.length?'block':'none');
+  document.getElementById('kwview').style.display=kw?'':'none';
+  if(kw){ kwSetup(); kwRender(); }
+  try{ location.hash=kw?'kw':''; }catch(e){}
+}
+document.querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll('.g[data-kk]').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  g.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  kst[g.dataset.kk]=b.dataset.v; kwRender();
+}));
+document.getElementById('kdept').onchange=kwRender;
+['kmargin','krate'].forEach(id=>document.getElementById(id).oninput=()=>{clearTimeout(ktm);ktm=setTimeout(kwRender,250)});
+let ktm; document.getElementById('kq').oninput=()=>{clearTimeout(ktm);ktm=setTimeout(kwRender,180)};
 
 function b64toBytes(s){
   const bin=atob(s);
@@ -297,9 +531,17 @@ async function unlockWithKey(key){
     return decryptJson(key, e);
   }));
   RAW=[]; parts.forEach(p=>(p.items||[]).forEach(r=>RAW.push(unpack(r))));
+  KW=null;
+  if(META.kw && META.kw.file){
+    try{
+      const ke=await fetch(META.kw.file+'?v='+encodeURIComponent(META.updated||'')).then(r=>{if(!r.ok) throw new Error('kw');return r.json()});
+      KW=await decryptJson(key, ke);
+    }catch(e){ KW={error:true}; }
+  }
   loaded=true;
   document.body.classList.add('unlocked');
   render();
+  if(location.hash==='#kw') setView('kw');
 }
 async function trySession(){
   try{
