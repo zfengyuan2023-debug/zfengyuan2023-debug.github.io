@@ -59,6 +59,7 @@ table.kw{border-collapse:collapse;width:100%;min-width:1280px;font-size:12px}
 table.kw th{background:#f3f4f6;text-align:left;padding:6px;font-weight:600;color:#333;position:sticky;top:0;white-space:nowrap;border-bottom:1px solid #ddd}
 table.kw td{padding:6px;border-top:1px solid #eee;vertical-align:top}
 table.kw td.n{text-align:right;white-space:nowrap}
+tr.gsub td{background:#fafafa}.gbtn{color:#0066c0;border-color:#93c5fd}
 .kp{width:64px;padding:2px 4px}.mx{font-weight:700;color:#067d62}.mx.neg{color:#b91c1c}
 table.kw img{width:64px;height:64px;object-fit:contain}
 .kwt{color:#0066c0;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:300px}
@@ -390,17 +391,32 @@ function kwPrice(inp,a){
   const tr=inp.closest('tr'); const cc=costCells(x);
   tr.querySelector('.cfee').innerHTML=cc.fee; tr.querySelector('.cmax').innerHTML=cc.max;
 }
-function kwMatch(x){
+function kwMatch(x,mem){
   const k=basisKw(x);
   if(kst.tier!==''){ if(!k||k.tier==null) return false; const t=+kst.tier; if(t===0? k.tier!==0 : k.tier<t) return false; }
   if(kst.grade){ const g=k?k.grade:'待核实'; if(kst.grade==='SAB'? !'SAB'.includes(g)||g==='待核实' : g!==kst.grade) return false; }
   const d=document.getElementById('kdept').value; if(d && x.dept!==d) return false;
   const q=document.getElementById('kq').value.trim().toLowerCase();
-  if(q && !(x.t+' '+x.a+' '+(x.kws||[]).map(k=>k.k+' '+(k.zh||'')).join(' ')).toLowerCase().includes(q)) return false;
+  if(q && !(mem||[x]).some(y=>(y.t+' '+y.a+' '+(y.kws||[]).map(k=>k.k+' '+(k.zh||'')).join(' ')).toLowerCase().includes(q))) return false;
   return true;
 }
-function kwRow(x,i){
+let GRP={};
+function kwGrp(btn,g){
+  const tr=btn.closest('tr'); const tb=tr.parentNode;
+  const open=tb.querySelectorAll('tr[data-gm="'+g+'"]');
+  if(open.length){ open.forEach(r=>r.remove()); btn.textContent=btn.dataset.lab; return; }
+  let after=tr; const nx=tr.nextElementSibling; if(nx && nx.classList.contains('det') && !nx.dataset.gm) after=nx;
+  after.insertAdjacentHTML('afterend', (GRP[g]||[]).slice(1).map(m=>kwRow(m,null,true)).join(''));
+  btn.textContent='收起';
+}
+function kwRow(x,i,sub){
   const k=basisKw(x)||null;
+  const mem=GRP[x.g]||[x];
+  const GW={parent:'子体',style:'同款'};
+  const grpBtn=(!sub && mem.length>1)?(()=>{const np=mem.filter(m=>m.gw==='parent').length, ns=mem.length-1-np;
+    const lab='+'+(mem.length-1)+' 个'+(np&&ns?'子体/同款':np?'子体':'同款');
+    return '<div style="margin-top:3px"><button class="kbtn gbtn" data-lab="'+lab+'" onclick="kwGrp(this,\''+x.g+'\')" title="同一父体的子体，或主关键词相同、标题几乎相同的同款；点击展开">'+lab+'</button></div>'})():'';
+  const subTag=sub?'<span class="tg tr0" style="margin-right:4px">'+(GW[x.gw]||'')+'</span>':'';
   const u='https://www.amazon.de/dp/'+x.a;
   const img=x.img?'https://m.media-amazon.com/images/I/'+x.img+'._AC_UL160_.jpg':'';
   const sales=x.ss?(x.ssSrc==='child'?esc(x.ssLab||num(x.ss)+'+'):num(x.ss)+'（父体）'):'—';
@@ -409,9 +425,9 @@ function kwRow(x,i){
   const best=x.best?('<b>'+esc(x.best.k)+'</b><div class="sub">'+TIER_ZH[x.best.tier]+' · E '+fx(x.best.E,2)+'</div>'):'<span class="sub">无</span>';
   const nq='<div class="sub">达标词 '+x.nq[0]+' 个'+(x.nq[1]?'（优质 '+x.nq[1]+(x.nq[2]?'，高潜力 '+x.nq[2]:'')+'）':'')+' / 共 '+x.nkw+' 词</div>';
   const seas=x.seas?'<div class="sub"><span class="pend" title="'+esc(x.why)+'">季节性 · 旺季数据待核实</span></div>':'';
-  let h='<tr><td class="n">'+(i+1)+'</td><td><a href="'+u+'" target="_blank" rel="noopener">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+'</a></td>'+
-    '<td><a class="kwt" href="'+u+'" target="_blank" rel="noopener" title="'+esc(x.t)+'">'+esc(x.t)+'</a><div class="sub"><span class="copy" onclick="copy(\''+x.a+'\')">'+x.a+'</span> · '+eur(x.p)+' '+ful+'</div>'+
-    '<div class="sub">卖家精灵月销 '+sales+' · '+esc(DEPT_ZH[x.dept]||x.dept||'')+' · 反查 '+esc(x.date)+(x.onsite?'':' · 已不在新品列表')+'</div>'+seas+'</td>'+
+  let h='<tr'+(sub?' class="gsub" data-gm="'+x.g+'"':'')+'><td class="n">'+(sub?'↳':(i+1))+'</td><td><a href="'+u+'" target="_blank" rel="noopener">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+'</a></td>'+
+    '<td>'+subTag+'<a class="kwt" href="'+u+'" target="_blank" rel="noopener" title="'+esc(x.t)+'">'+esc(x.t)+'</a><div class="sub"><span class="copy" onclick="copy(\''+x.a+'\')">'+x.a+'</span> · '+eur(x.p)+' '+ful+'</div>'+
+    '<div class="sub">卖家精灵月销 '+sales+' · '+esc(DEPT_ZH[x.dept]||x.dept||'')+' · 反查 '+esc(x.date)+(x.onsite?'':' · 已不在新品列表')+'</div>'+seas+grpBtn+'</td>'+
     '<td><input class="kp" type="number" step="0.01" value="'+(PRICE_OVR[x.a]!=null?PRICE_OVR[x.a]:x.p)+'" oninput="kwPrice(this,\''+x.a+'\')" title="改售价后实时重算 FBA 费用和最高采购价"></td>'+
     (()=>{const cc=costCells(x);return '<td class="cfee">'+cc.fee+'</td><td class="cmax">'+cc.max+'</td>'})()+
     '<td style="max-width:220px">'+kwc+'</td>';
@@ -427,27 +443,31 @@ function kwDet(btn,a){
   const rows=(x.kws||[]).map(k=>'<tr><td>'+esc(k.k)+(k.zh?' <span class="sub">'+esc(k.zh)+'</span>':'')+'</td><td>'+(k.sh!=null?pct(k.sh):'—')+'</td>'+
     MET.map((m,j)=>'<td>'+(k[m[1]]==null?'待核实':m[2](k[m[1]])+(k.pm?(k.pm[j]>=1?' ✓':' ✗'):''))+'</td>').join('')+
     '<td>'+(k.grade||'')+'</td><td>'+(k.tier==null?'待核实':TIER_ZH[k.tier])+'</td><td>'+(k.mom!=null?pct(k.mom):'—')+'</td><td>'+(k.yoy!=null?pct(k.yoy):'—')+'</td></tr>').join('');
-  tr.insertAdjacentHTML('afterend','<tr class="det"><td></td><td colspan="16"><table class="kd"><tr><th>关键词（流量占比前10'+(x.best?'，含最佳达标词':'')+'）</th><th>流量占比</th>'+MET.map(m=>'<th>'+m[0]+'</th>').join('')+'<th>评级</th><th>层级</th><th>搜索量环比</th><th>搜索量同比</th></tr>'+rows+'</table><div class="sub">✓/✗ 为该指标是否达到基础标准。</div></td></tr>');
+  tr.insertAdjacentHTML('afterend','<tr class="det"'+(tr.dataset.gm?' data-gm="'+tr.dataset.gm+'"':'')+'><td></td><td colspan="16"><table class="kd"><tr><th>关键词（流量占比前10'+(x.best?'，含最佳达标词':'')+'）</th><th>流量占比</th>'+MET.map(m=>'<th>'+m[0]+'</th>').join('')+'<th>评级</th><th>层级</th><th>搜索量环比</th><th>搜索量同比</th></tr>'+rows+'</table><div class="sub">✓/✗ 为该指标是否达到基础标准。</div></td></tr>');
 }
 function kwTable(list,title,hint){
   const hd='<tr><th>#</th><th>图片</th><th>商品</th><th>售价 €（可改）</th><th>FBA费用</th><th>最高采购价</th><th>'+(kst.basis==='best'?'最佳达标词':'主关键词')+'</th>'+MET.map(m=>'<th>'+m[0]+'</th>').join('')+'<th>评级</th><th>达标层级</th><th>最佳达标词 / 达标词数</th><th></th></tr>';
-  return '<div class="kwsec">'+title+' '+list.length+' 个<small>'+hint+'</small></div><div class="kwwrap"><table class="kw">'+hd+(list.length?list.map(kwRow).join(''):'<tr><td colspan="18" class="sub" style="padding:16px">没有符合条件的商品</td></tr>')+'</table></div>';
+  return '<div class="kwsec">'+title+' '+list.length+' 组<small>'+hint+'</small></div><div class="kwwrap"><table class="kw">'+hd+(list.length?list.map((x,i)=>kwRow(x,i)).join(''):'<tr><td colspan="18" class="sub" style="padding:16px">没有符合条件的商品</td></tr>')+'</table></div>';
 }
 function kwRender(){
   const v=document.getElementById('kwview');
   if(!KW){ v.innerHTML='<div class="kwnote">选品数据还没有生成。</div>'; return; }
   if(KW.error){ v.innerHTML='<div class="kwnote">选品数据读取失败，请刷新重试。</div>'; return; }
   const E=x=>{const k=basisKw(x);return k&&k.E!=null?k.E:-1};
-  const L=(KW.items||[]).filter(kwMatch).sort((a,b)=>E(b)-E(a));
+  GRP={}; (KW.items||[]).forEach(x=>{const g=x.g||x.a; x.g=g; (GRP[g]=GRP[g]||[]).push(x)});
+  Object.values(GRP).forEach(m=>m.sort((a,b)=>(a.a===a.g?-1:b.a===b.g?1:0)||(b.ss||0)-(a.ss||0)));
+  const L=Object.values(GRP).map(m=>m[0]).filter(x=>kwMatch(x,GRP[x.g])).sort((a,b)=>E(b)-E(a));
+  const nAsin=L.reduce((s,x)=>s+GRP[x.g].length,0);
   const reg=L.filter(x=>!x.seas), sea=L.filter(x=>x.seas);
   const nod=(KW.nodata||[]).length;
-  document.getElementById('kinfo').textContent='已反查 '+KW.done+' 个（有关键词数据 '+(KW.items||[]).length+'，无数据 '+nod+'） · 队列剩余 '+KW.queue+' 个（重点类目 FBA 新品，按卖家精灵销量排序） · 关键词数据更新：'+(KW.kwUpdated||'—')+' · 当前显示 '+L.length+' 个';
+  document.getElementById('kinfo').textContent='已反查 '+KW.done+' 个（有关键词数据 '+(KW.items||[]).length+'，无数据 '+nod+'） · 队列剩余 '+KW.queue+' 个（重点类目 FBA 新品，按卖家精灵销量排序） · 关键词数据更新：'+(KW.kwUpdated||'—')+' · 共 '+Object.keys(GRP).length+' 组（子体、同款已折叠） · 当前显示 '+L.length+' 组（含 '+nAsin+' 个 ASIN）';
   const note='<div class="kwnote"><b>亚马逊德国站选品指标（内部参考标准，非官方，不作为绝对淘汰依据）</b><br>'+
    '数据来源：卖家精灵关键词反查（德国站，近30天），每个商品取<b>主关键词</b>＝流量占比最高且月搜索量、商品数、购买率都有数据的词；搜索转化率＝卖家精灵“购买率”。缺数据的指标标“待核实”，不估算。<br>'+
    '需供比＝月搜索量÷商品数；预计月购买量＝月搜索量×搜索转化率；有效需求竞争比＝月搜索量×搜索转化率÷商品数（＝需供比×搜索转化率）。<br>'+
    '<b>基础</b>：搜索量≥3000、需供比≥50、商品数≤1000、转化率≥3%、预计购买量≥300、竞争比≥5；<b>优质</b>：≥10000、≥100、≤500、≥5%、≥500、≥10；<b>高潜力</b>：≥20000、≥200、≤200、≥8%、≥1000、≥20。六项全部达标才算该层级；每格下方“基/优/高 ✓✗”为该项是否达标。<br>'+
    '评级按有效需求竞争比：S≥20 重点开发评估；A 10–20 优先开发评估；B 5–10 进入开发评估；C 3–5 列入备选；D 1–3 谨慎开发；E＜1 初筛淘汰。按竞争比从高到低排序，不做重复加权的综合打分。<br>'+
    '季节性商品＝带节日标签或标题/主词含明显季节词，单独列出；网页导出没有历年月度数据，旺季表现标“待核实”。最终是否开发还要结合实际销量、新品表现、利润率、专利及合规风险。<br>'+
+   '<b>折叠</b>：同一父体的子体，以及主关键词相同、标题前段几乎相同的同款，合并为一行（显示卖家精灵销量最高的一个，点“+N”展开，每个子体可单独改售价）；层级、评级统计和排序按组计算。<br>'+
    '<b>最高采购价</b>（按目标毛利率倒推，默认 10%、汇率 1€=7.0¥，可在上方修改；售价可逐行修改）：最高采购价(¥)＝[售价÷1.19×(1−目标毛利率) − 售价×15%推荐费 − FBA费用]×汇率 − 计费重(kg)×13元头程。毛利率＝利润÷不含税售价，与新品列表口径一致。'+
    'FBA费用按亚马逊《价目表 欧洲费用》（2026-11-02 起生效）“仅限德国”标准费率（高峰期 2026-10-15 至 2027-01-14 用高峰期费率）×2%燃油附加费；售价（含税）≤€20（厨房、办公类 ≤€11）且为信封或≤400 g 小包裹时按低价亚马逊物流费率（不计体积重、无高峰期加价）。计费重：信封用实重，包裹及以上取实重与长×宽×高÷5000 的较大值。尺寸重量优先用站点抓取数据，缺失时用卖家精灵包装（再其次商品）尺寸重量；都缺失标“待核实”。</div>';
   v.innerHTML=note+(kst.seas!=='seas'?kwTable(reg,'常规产品','按有效需求竞争比从高到低'):'')+(kst.seas!=='reg'?kwTable(sea,'季节性产品','旺季数据待核实；按有效需求竞争比从高到低'):'')+
