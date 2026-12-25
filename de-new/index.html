@@ -553,10 +553,20 @@ async function unlockWithKey(key){
   }));
   RAW=[]; parts.forEach(p=>(p.items||[]).forEach(r=>RAW.push(unpack(r))));
   KW=null;
-  if(META.kw && META.kw.file){
+  if(META.kw && (META.kw.file || (Array.isArray(META.kw.files) && META.kw.files.length))){
     try{
-      const ke=await fetch(META.kw.file+'?v='+encodeURIComponent(META.updated||'')).then(r=>{if(!r.ok) throw new Error('kw');return r.json()});
-      KW=await decryptJson(key, ke);
+      const kf=(Array.isArray(META.kw.files) && META.kw.files.length) ? META.kw.files : [META.kw.file];
+      const kps=await Promise.all(kf.map(async n=>{
+        const ke=await fetch(n+'?v='+encodeURIComponent(META.updated||'')).then(r=>{if(!r.ok) throw new Error('kw');return r.json()});
+        return decryptJson(key, ke);
+      }));
+      KW=kps[0];
+      if(kps.length>1){
+        const its=[], nod=[];
+        kps.forEach(p=>{ (p.items||[]).forEach(x=>its.push(x)); (p.nodata||[]).forEach(x=>nod.push(x)); });
+        KW=Object.assign({}, kps[0], {items:its, nodata:nod});
+        if(!KW.fee){ const fp=kps.find(p=>p.fee); if(fp) KW.fee=fp.fee; }
+      }
     }catch(e){ KW={error:true}; }
   }
   loaded=true;
